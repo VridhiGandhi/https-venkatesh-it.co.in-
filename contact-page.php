@@ -235,6 +235,15 @@ $vits = get_stylesheet_directory_uri();
       body.is-done .bg-grid { top: 90px; height: 603px; background: url("<?php echo esc_url( $vits ); ?>/assets/thankyou-grid.png") center center / 100% 100% no-repeat; mix-blend-mode: screen; }
       body.is-done .bg-grid::before, body.is-done .bg-grid::after { display: none; }
     }
+
+    /* ---------- SCROLL ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.2s ease var(--d, 0s), transform 1.6s cubic-bezier(.22,1,.36,1) var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+    body.is-done .done > * { animation: vits-rise 1.6s cubic-bezier(.22,1,.36,1) both; }
+    body.is-done .done p { animation-delay: .25s; }
+    @keyframes vits-rise { from { opacity: 0; transform: translateY(48px); } }
+    @media (prefers-reduced-motion: reduce) { body.is-done .done > * { animation: none; } }
   </style>
 </head>
 <body>
@@ -383,6 +392,26 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
           error.classList.add("show");
         });
     });
+  </script>
+  <script>
+    (() => {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const show = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        show.unobserve(el);
+        el.classList.add("in");
+        // drop the helper classes afterwards so hover effects behave normally
+        if (el.classList.contains("reveal")) setTimeout(() => el.classList.remove("reveal", "in"), 2400);
+      }), { threshold: 0.15 });
+      [".contact-title", ".form-label", ".field", ".message", ".form-actions", ".presence h2", ".presence > p", ".cards .card", ".contact-bar"].forEach((selector) => {
+        document.querySelectorAll(selector).forEach((el, i) => {
+          el.style.setProperty("--d", (i % 6) * 0.15 + "s");
+          el.classList.add("reveal");
+          show.observe(el);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

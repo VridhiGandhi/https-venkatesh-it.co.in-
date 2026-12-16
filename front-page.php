@@ -398,6 +398,25 @@ $vits = get_stylesheet_directory_uri();
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
     }
+
+    /* ---------- SCROLL ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.2s ease var(--d, 0s), transform 1.6s cubic-bezier(.22,1,.36,1) var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+    /* banner opens out from a small pill, as in the Figma prototype */
+    .banner-card.grow { clip-path: inset(46% 46% 46% 46% round 29px); transition: clip-path 2.5s cubic-bezier(.22,1,.36,1); }
+    .banner-card.grow > * { opacity: 0; transition: opacity 1.4s ease .9s; }
+    .banner-card.grow.in { clip-path: inset(0 0 0 0 round 29px); }
+    .banner-card.grow.in > .banner-cluster { opacity: 1; }
+    .banner-card.grow.in > .banner-globe { opacity: .28; }
+
+    /* offering cards turn dark with a glow on hover */
+    .offer-track { padding: 24px; margin: -24px; scroll-padding: 24px; }
+    .offer-card { position: relative; transition: box-shadow .4s ease; }
+    .offer-card img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
+    .offer-card:hover { box-shadow: -6px -6px 24px rgba(33,33,110,.45), 6px 8px 24px rgba(255,120,80,.55); }
+    .offer-card:hover img + img { opacity: 1; }
   </style>
 </head>
 <body <?php body_class(); ?>>
@@ -457,14 +476,14 @@ $vits = get_stylesheet_directory_uri();
       </div>
       <div class="offer-track-wrap">
         <div class="offer-track" id="offerTrack">
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/retail.svg" alt="Infrastructure Deployment"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/datacentre.svg" alt="Retail"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/security.svg" alt="Security, Surveillance &amp; Video Analytics"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/infrastructure.svg" alt="Annual Maintenance &amp; FMS Support"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/av.svg" alt="Audio Visual Solutions"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/networking.svg" alt="Networking"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/banking.svg" alt="Banking"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/amc.svg" alt="Modular Data Centres"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/retail.svg" alt="Infrastructure Deployment"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/retail-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/datacentre.svg" alt="Retail"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/datacentre-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/security.svg" alt="Security, Surveillance &amp; Video Analytics"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/security-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/infrastructure.svg" alt="Annual Maintenance &amp; FMS Support"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/infrastructure-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/av.svg" alt="Audio Visual Solutions"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/av-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/networking.svg" alt="Networking"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/networking-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/banking.svg" alt="Banking"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/banking-dark.svg" alt="" aria-hidden="true"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/amc.svg" alt="Modular Data Centres"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/amc-dark.svg" alt="" aria-hidden="true"></article>
         </div>
         <div class="offer-nav">
           <div class="arrows">
@@ -598,6 +617,44 @@ $vits = get_stylesheet_directory_uri();
       updateArrows();
     })();
 
+  </script>
+  <script>
+    (() => {
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const show = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        show.unobserve(el);
+        el.classList.add("in");
+        // drop the helper classes afterwards so hover effects behave normally
+        if (el.classList.contains("reveal")) setTimeout(() => el.classList.remove("reveal", "in"), 2400);
+      }), { threshold: 0.15 });
+      [".hero-inner > *", ".offer-head", ".why h2", ".why-card", ".partners", ".cta-heading", ".footer-inner > div"].forEach((selector) => {
+        document.querySelectorAll(selector).forEach((el, i) => {
+          el.style.setProperty("--d", (i % 6) * 0.15 + "s");
+          el.classList.add("reveal");
+          show.observe(el);
+        });
+      });
+      // clipped or sideways-scrolled items never "intersect", so watch their container instead
+      const whenSeen = (selector, run) => {
+        const watcher = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          watcher.disconnect();
+          run();
+        }, { threshold: 0.2 });
+        watcher.observe(document.querySelector(selector));
+      };
+      const card = document.querySelector(".banner-card");
+      card.classList.add("grow");
+      whenSeen(".banner", () => card.classList.add("in"));
+      const offers = [...document.querySelectorAll(".offer-card")];
+      offers.forEach((el, i) => { el.style.setProperty("--d", Math.min(i, 5) * 0.15 + "s"); el.classList.add("reveal"); });
+      whenSeen(".offer-track", () => {
+        offers.forEach((el) => el.classList.add("in"));
+        setTimeout(() => offers.forEach((el) => el.classList.remove("reveal", "in")), 2600);
+      });
+    })();
   </script>
 </body>
 </html>
