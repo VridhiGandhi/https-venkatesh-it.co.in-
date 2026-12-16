@@ -70,12 +70,11 @@ $vits = get_stylesheet_directory_uri();
     .card p { margin: calc(12 * var(--s)) auto 0; max-width: calc(480 * var(--s)); font-size: calc(20 * var(--s)); line-height: 1.5; font-weight: 400; }
     .grid + .mid-title + .grid { margin-bottom: 0; }
 
-    /* ---------- CTA / FOOTER (copied from index.html) ---------- */
-    .cta-section { position: relative; z-index: 1; margin-top: calc(110 * var(--s)); }
+    /* ---------- CTA / FOOTER ---------- */
     .cta-section {
       position: relative;
       overflow: hidden;
-      padding: 0 0 48px;
+      padding: 0;
       scroll-margin-top: 110px;
       background:
         linear-gradient(180deg, #ffffff 0%, #ffffff 6%, rgba(255,255,255,.7) 16%, rgba(255,255,255,0) 38%),
@@ -128,111 +127,16 @@ $vits = get_stylesheet_directory_uri();
       line-height: 1.05;
       color: rgba(255, 255, 255, 0.78);
     }
-    .footer-card {
-      position: relative;
-      z-index: 1;
-    }
-    .footer-inner {
-      background: rgba(255,255,255,.2);
-      border-radius: 29px;
-      min-height: 520px;
-      padding: 64px 68px 56px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-    .footer-logo { height: 86px; width: auto; margin-bottom: 36px; }
-    .footer-label {
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: .04em;
-      margin-bottom: 22px;
-    }
-    .footer-inner address,
-    .footer-inner .contact-line {
-      font-style: normal;
-      color: #fff;
-      font-size: 24px;
-      line-height: 1.45;
-      font-weight: 500;
-    }
-    .contact-line { display: block; margin-top: 16px; }
-    .footer-social {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 28px;
-    }
-    .footer-social a {
-      width: 53px;
-      height: 53px;
-      display: grid;
-      place-items: center;
-      border: none;
-      background: none;
-    }
-    .footer-social a img {
-      width: 53px;
-      height: 53px;
-    }
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      justify-content: flex-end;
-      padding-bottom: 8px;
-    }
-    .footer-right h3 {
-      font-size: clamp(32px, 3.3vw, 56px);
-      font-weight: 600;
-      color: rgba(255,255,255,.58);
-      letter-spacing: 0;
-      margin-bottom: 16px;
-    }
-    .footer-right p {
-      width: min(465px, 100%);
-      font-family: "DM Sans", sans-serif;
-      font-size: 32px;
-      font-weight: 400;
-      font-style: normal;
-      color: #212146;
-      line-height: 1;
-      letter-spacing: 0;
-      text-align: right;
-      margin-bottom: 36px;
-    }
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .footer-inner .footer-actions a,
-    .footer-inner .footer-actions a:link,
-    .footer-inner .footer-actions a:visited,
-    .footer-inner .footer-actions a:any-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 51px;
-      padding: 0 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #212146;
-      -webkit-text-fill-color: #212146;
-      background: transparent;
-      transition: background .2s ease, color .2s ease, -webkit-text-fill-color .2s ease;
-    }
-    .footer-inner .footer-actions a:hover {
-      background: var(--navy);
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
-    }
+    .footer-card { position: relative; z-index: 1; margin-top: 16px; }
+    .footer-inner { background: rgba(255,255,255,.2); padding: 40px var(--gutter); display: flex; justify-content: space-between; gap: 40px; max-width: var(--max); margin: 0 auto; }
+    .footer-logo { height: 139px; width: auto; margin-bottom: 27px; }
+    .footer-menu { display: flex; flex-direction: column; gap: 12px; }
+    .footer-menu a { font-size: 15px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; line-height: 26px; }
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 16px; font-size: 20px; }
+    .footer-right h3 { font-size: clamp(30px, 2.3vw, 40px); font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .footer-right address { font-style: normal; }
+    .footer-social { display: flex; gap: 30px; margin-top: 8px; }
+    .footer-social img { width: 53px; height: 53px; }
 
     @media (max-width: 860px) {
       nav.links { position: fixed; inset: 76px 16px auto; background: #fff; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; border-radius: 16px; box-shadow: 0 16px 40px rgba(33,33,70,.12); transform: translateY(-12px); opacity: 0; pointer-events: none; transition: .25s ease; }
@@ -251,9 +155,34 @@ $vits = get_stylesheet_directory_uri();
       .bg-grid { top: 400px; height: 2300px; background: var(--grid-img) 30% 0 / 1200px auto repeat-y; }
       .bg-grid i { display: none; }
       .cta-section { margin-top: 60px; }
-      .footer-inner { grid-template-columns: 1fr; min-height: 0; padding: 40px 28px; }
-.footer-right { align-items: flex-start; text-align: left; }
     }
+    @media (max-width: 700px) {
+      .footer-inner { flex-direction: column; }
+      .footer-logo { height: 90px; }
+      .footer-right { align-items: flex-start; text-align: left; font-size: 15px; }
+    }
+
+    /* headings, sized as in Figma */
+    .page-title, .mid-title { font-size: calc(48 * var(--s)); line-height: 1.3; font-weight: 600; }
+    @media (max-width: 860px) {
+      .page-title, .mid-title { font-size: clamp(28px, 7.5vw, 38px); }
+      .bg-gradient { top: 240px; height: calc(100% - 240px); background: linear-gradient(180deg, rgba(255,255,255,0) 0, #f4ab8c 12%, #b49aa8 24%, #7190cb 34%, #8ca3d2 55%, #e9b3a0 74%, rgba(255,255,255,0) 90%); }
+      .mid-title { text-shadow: 0 1px 10px rgba(33,33,70,.35); }
+    }
+
+    /* cards turn dark with a glow on hover */
+    .card { transition: background-color .4s ease, box-shadow .4s ease; }
+    .card h2, .card p { transition: color .4s ease; }
+    @media (hover: hover) {
+      .card:hover { background: linear-gradient(225deg, #1E1F24, #021D45); box-shadow: -10px -10px 36px rgba(33,33,110,.45), 10px 12px 36px rgba(255,120,80,.55); }
+      .card:hover h2 { color: var(--blue); }
+      .card:hover p { color: #fff; }
+    }
+
+    /* scroll animations */
+    .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.2s ease var(--d, 0s), transform 1.6s cubic-bezier(.22,1,.36,1) var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -299,22 +228,28 @@ $vits = get_stylesheet_directory_uri();
         </defs>
       </svg>
     </div>
-    <img class="cta-grid" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTcyOCIgaGVpZ2h0PSI2MDMiIHZpZXdCb3g9IjAgMCAxNzI4IDYwMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggb3BhY2l0eT0iMC4wOSIgZD0iTTM0MS44NTcgMFY2MDNNNDY0LjEwOCAwVjYwM001ODYuMzU5IDBWNjAzTTcwOC42MSAwVjYwM004MzAuODYgMFY2MDNNOTUzLjExMSAwVjYwM00xMDc1LjM2IDBWNjAzTTAgNy44MzExN0gxNzI4TTAgMTI1LjI5OUgxNzI4TTAgMjQyLjc2Nkg4NjRIMTcyOE0wIDM2MC4yMzRIMTcyOE0wIDQ3Ny43MDFIMTcyOE0wIDU5NS4xNjlIMTcyOE0yMDQuNDg5IDBWNjAzTTY3LjEyMDQgMFY2MDNNMTE5Ny45NiAwVjYwM00xMzIwLjIxIDBWNjAzTTE0NDIuNDYgMFY2MDNNMTU2NC43MSAwVjYwM00xNjg2Ljk2IDBWNjAzIiBzdHJva2U9IiMyMTIxNDYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K" alt="">
+    <img class="cta-grid" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
     <h2 class="cta-heading">Ready For A Smarter Tomorrow?</h2>
-    <div class="wrap footer-card">
+    <div class="footer-card">
       <div class="footer-inner">
         <div>
           <img src="<?php echo esc_url( $vits ); ?>/assets/logo.svg" alt="VITS" class="footer-logo">
-          <div class="footer-label">CONTACT</div>
-          <address>
-            Venkatesh IT Solutions Pvt Ltd<br>
-            10, Chowringhee Lane<br>
-            Sati Nivas - 1st Floor<br>
-            Kolkata - 700016
-          </address>
-          <a class="contact-line" href="tel:+918100284967">+91 81002 84967</a>
-          <a class="contact-line" href="tel:+919830800406">+91 98308 00406</a>
-          <a class="contact-line" href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
+          <nav class="footer-menu" aria-label="Footer">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
+            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
+            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
+            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a>
+          </nav>
+        </div>
+        <div class="footer-right">
+          <h3>Reach Out To Us</h3>
+          <address>Sati Nivas, Flat 1A, 10 Chowringhee Lane.<br>Kolkata - 700016, West Bengal, India.</address>
+          <div>
+            <a href="tel:+918100284967">+91 8100284967</a><br>
+            <a href="tel:+919830800406">+91 9830800406</a><br>
+            <a href="tel:+919830013335">+91 9830013335</a>
+          </div>
+          <a href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
           <div class="footer-social">
             <a href="https://www.instagram.com/venkatesh_itsolutions?stkn=YTZ5bTV4NXprcGNl" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
               <img src="<?php echo esc_url( $vits ); ?>/assets/icon-instagram.svg" alt="" width="53" height="53">
@@ -322,15 +257,6 @@ $vits = get_stylesheet_directory_uri();
             <a href="https://www.facebook.com/share/1D53y5ibPW/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
               <img src="<?php echo esc_url( $vits ); ?>/assets/icon-facebook.svg" alt="" width="53" height="53">
             </a>
-          </div>
-        </div>
-        <div class="footer-right">
-          <h3>Reach Out To Us</h3>
-          <p>Our team is here to provide prompt and helpful assistance!</p>
-          <div class="footer-actions">
-            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
-            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
-            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Let’s Connect</a>
           </div>
         </div>
       </div>
@@ -344,6 +270,23 @@ $vits = get_stylesheet_directory_uri();
       const open = navLinks.classList.toggle("open");
       burger.setAttribute("aria-expanded", open);
     });
+
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const show = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        show.unobserve(el);
+        el.classList.add("in");
+        setTimeout(() => el.classList.remove("reveal", "in"), 2400);
+      }), { threshold: 0.15 });
+      [".page-title", ".card", ".mid-title", ".cta-heading", ".footer-inner > div"].forEach((selector) => {
+        document.querySelectorAll(selector).forEach((el, i) => {
+          el.style.setProperty("--d", (i % 2) * 0.15 + "s");
+          el.classList.add("reveal");
+          show.observe(el);
+        });
+      });
+    }
   </script>
 </body>
 </html>
