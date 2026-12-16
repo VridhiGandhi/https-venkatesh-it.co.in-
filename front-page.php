@@ -145,187 +145,29 @@ $vits = get_stylesheet_directory_uri();
       border-radius: 2px;
     }
 
-    /* ---------- HERO (Figma 1728 × 2046, clip content) ---------- */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: #fff;
-    }
-    .hero-canvas {
-      position: relative;
-      z-index: 2;
-      width: min(100%, 1728px);
-      margin: 0 auto;
-      aspect-ratio: 1728 / 2046;
-      overflow: hidden;
-      container-type: inline-size;
-      container-name: hero;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-grid {
-      position: absolute;
-      left: 0;
-      top: 12.02%;
-      width: 100%;
-      height: 29.47%;
-      object-fit: fill;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-copy {
-      position: absolute;
-      left: 5.382%;
-      top: 4.056%;
-      width: 27.72%;
-      z-index: 4;
-    }
-    .hero-copy h1 {
-      font-family: "DM Sans", sans-serif;
-      font-size: 36px;
-      font-size: 2.083cqw;
-      font-weight: 600;
-      line-height: normal;
-      letter-spacing: 0;
-      color: #212146;
-      width: 100%;
-    }
-    .hero-art {
-      position: absolute;
-      left: 17.303%;
-      top: 3.812%;
-      width: 48.264%;
-      height: 48.264cqw;
-      aspect-ratio: 1;
-      max-width: none;
-      object-fit: contain;
-      pointer-events: none;
-      z-index: 1;
-    }
-    .hero-aside {
-      position: absolute;
-      left: 67.13%;
-      top: 31.28%;
-      width: 21.7%;
-      color: #fff;
-      z-index: 4;
-    }
-    .hero-aside p {
-      font-size: 14px;
-      font-size: 0.81cqw;
-      line-height: 1.45;
-      font-weight: 400;
-      margin-bottom: 0.7cqw;
-    }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 51px;
-      padding: 0 30px;
-      border-radius: 999px;
-      border: 1px solid #E9EDF5;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      width: max-content;
-      transition: background .2s ease, color .2s ease, border-color .2s ease;
-    }
-    .hero-learn.btn-outline {
-      position: relative;
-      left: auto;
-      top: auto;
-      width: max-content;
-      min-width: 151px;
-      height: 51px;
-      margin-top: 10px;
-      padding: 0 30px;
-      z-index: 6;
-      font-size: 11px;
-      letter-spacing: 1.6px;
-    }
-    .btn-outline:hover {
-      background: #fff;
-      color: var(--navy);
-      border-color: #fff;
-    }
+    /* ---------- HERO ---------- */
+    .hero { background: linear-gradient(180deg, #1a1b22 0%, #1c2740 45%, #6d5a70 82%, #c98a80 100%); position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+    .hero-inner { position: relative; z-index: 1; width: min(100%, var(--max)); margin: 0 auto; padding: 60px var(--gutter) 80px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 5%; align-items: center; color: #fff; }
+    .hero-art { width: 100%; max-width: 770px; height: auto; }
+    .hero h1 { font-size: clamp(28px, 2.78vw, 48px); font-weight: 600; line-height: 1.25; margin-bottom: 28px; }
+    .hero p { font-size: clamp(14px, .93vw, 16px); line-height: 1.35; margin-bottom: 20px; max-width: 625px; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 51px; padding: 0 30px; border-radius: 999px; border: 1px solid #E9EDF5; color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+    .btn-outline:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .hero .btn-outline { margin-top: 8px; }
 
     /* ---------- BANNER ---------- */
-    .banner {
-      position: absolute;
-      left: 5.382%;
-      top: 46.04%;
-      width: 89.18%;
-      height: 33.92%;
-      margin: 0;
-      padding: 0;
-      z-index: 5;
-    }
-    .banner-card {
-      height: 100%;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 29px;
-      border: none;
-      min-height: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .banner-cluster {
-      display: flex;
-      flex-direction: column;
-      gap: 1.35cqw;
-    }
-    .banner-row {
-      display: flex;
-      align-items: center;
-      gap: 1.27cqw;
-    }
-    .banner-card h2 {
-      font-family: "DM Sans", sans-serif;
-      font-size: 80px;
-      font-size: 4.63cqw;
-      font-weight: 600;
-      color: #fff;
-      line-height: normal;
-      letter-spacing: 0;
-      white-space: nowrap;
-      font-variant-ligatures: none;
-      font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0;
-    }
-    .banner-tag {
-      width: 16.67cqw;
-      font-size: 20.72px;
-      font-size: 1.20cqw;
-      font-weight: 700;
-      color: #212146;
-      line-height: 1.2;
-      letter-spacing: 0;
-      margin: 0;
-    }
-    .banner-card .btn-outline {
-      width: 33.8cqw;
-      height: 2.89cqw;
-      margin-top: 0;
-      padding: 0;
-      flex-shrink: 0;
-      font-size: 14.5px;
-      font-size: 0.84cqw;
-      font-weight: 600;
-      letter-spacing: 0;
-      line-height: 1.43;
-    }
+    .banner { background: linear-gradient(180deg, #c98a80 0%, rgba(255,255,255,0) 100%), linear-gradient(105deg, #8f9bd0 0%, #7a86c4 40%, #f2763f 100%); padding: 64px 0 96px; }
+    .banner-card { position: relative; overflow: hidden; border-radius: 29px; background: rgba(50,76,255,.17); min-height: clamp(420px, 40vw, 694px); display: flex; align-items: center; justify-content: center; padding: 48px 24px; color: #fff; }
+    .banner-globe { position: absolute; left: 50%; top: -9%; width: 53%; max-width: none; opacity: .28; filter: blur(3px); pointer-events: none; }
+    .banner-cluster { position: relative; display: flex; flex-direction: column; gap: 15px; }
+    .banner-row { display: flex; align-items: center; gap: clamp(12px, 3vw, 40px); }
+    .banner-row:first-child { gap: 9px; }
+    .banner-card h2 { font-size: clamp(36px, 4.63vw, 80px); font-weight: 600; white-space: nowrap; }
+    .banner-tag { max-width: 268px; font-size: clamp(14px, 1.2vw, 20.7px); font-weight: 700; line-height: 1.2; }
+    .banner-card .btn-outline { flex: 1; gap: 10px; }
+    .banner-card .btn-outline::after { content: "\2192"; display: none; }
+    .banner-card .btn-outline:hover::after { display: inline; }
 
     /* ---------- OFFERINGS ---------- */
     .offerings {
@@ -363,6 +205,7 @@ $vits = get_stylesheet_directory_uri();
     }
     .offer-track::-webkit-scrollbar { display: none; }
     .offer-card {
+      border-radius: 16px;
       flex: 0 0 calc((100% - 4 * var(--offer-gap)) / 4.5);
       width: calc((100% - 4 * var(--offer-gap)) / 4.5);
       aspect-ratio: 320 / 238;
@@ -406,48 +249,23 @@ $vits = get_stylesheet_directory_uri();
       cursor: default;
     }
 
-    /* ---------- STATS ---------- */
-    .stats {
-      position: relative;
-      overflow: hidden;
-      min-height: 720px;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(201deg, #ffffff 18%, #5C9AE6 46%, #FF9D74 78%, #ffffff 98%);
-    }
-    .stats-grid-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .28;
-      pointer-events: none;
-    }
-    .stats-grid {
-      position: relative;
-      z-index: 1;
-      width: min(100%, var(--max));
-      margin: 0 auto;
-      padding: 120px var(--gutter);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      text-align: center;
-      color: #fff;
-    }
-    .stat-label {
-      font-size: clamp(14px, 1.1vw, 18px);
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .stat-num {
-      font-size: clamp(64px, 9vw, 156px);
-      font-weight: 400;
-      line-height: .9;
-      letter-spacing: -0.04em;
-    }
+    /* ---------- WHY CHOOSE US ---------- */
+    .why { background: url("<?php echo esc_url( $vits ); ?>/assets/grid.svg") center bottom / 100% auto no-repeat, linear-gradient(200deg, #1e1f24 25%, #021d45 58%, #1e1f24 85%); padding: 130px var(--gutter); color: #fff; }
+    .why h2 { text-align: center; font-size: clamp(32px, 2.78vw, 48px); font-weight: 600; margin-bottom: 64px; }
+    .why-grid { max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: "industry since service" "industry since trust" "flexible since trust" "flexible end end"; grid-template-rows: 172px 72px 100px 172px; gap: 20px; }
+    .why-card { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .why-card h3 { color: #667EE5; font-size: 24px; font-weight: 500; text-transform: uppercase; line-height: 1.3; margin-bottom: 12px; }
+    .why-card p { font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .why-industry { grid-area: industry; }
+    .why-flexible { grid-area: flexible; }
+    .why-service { grid-area: service; }
+    .why-trust { grid-area: trust; }
+    .why-since { grid-area: since; text-align: center; align-items: center; }
+    .why-since h3 { margin: 0; }
+    .why-year { color: #667EE5; font-size: 90px; line-height: 1.1; margin-bottom: 18px; }
+    .why-iso { margin-top: 18px; background: rgba(102,126,229,.45); border-radius: 8px; padding: 6px 24px; font-size: 15px; }
+    .why-end { grid-area: end; flex-direction: row; align-items: center; justify-content: space-around; gap: 24px; }
+    .why-end h3 { margin: 0; }
 
     /* ---------- PARTNERS ---------- */
     .partners {
@@ -463,7 +281,7 @@ $vits = get_stylesheet_directory_uri();
     .cta-section {
       position: relative;
       overflow: hidden;
-      padding: 0 0 48px;
+      padding: 0;
       scroll-margin-top: 110px;
       background:
         linear-gradient(180deg, #ffffff 0%, #ffffff 6%, rgba(255,255,255,.7) 16%, rgba(255,255,255,0) 38%),
@@ -516,205 +334,41 @@ $vits = get_stylesheet_directory_uri();
       line-height: 1.05;
       color: rgba(255, 255, 255, 0.78);
     }
-    .footer-card {
-      position: relative;
-      z-index: 1;
-    }
-    .footer-inner {
-      background: rgba(255,255,255,.2);
-      border-radius: 29px;
-      min-height: 520px;
-      padding: 64px 68px 56px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-    .footer-logo { height: 86px; width: auto; margin-bottom: 36px; }
-    .footer-label {
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: .04em;
-      margin-bottom: 22px;
-    }
-    .footer-inner address,
-    .footer-inner .contact-line {
-      font-style: normal;
-      color: #fff;
-      font-size: 24px;
-      line-height: 1.45;
-      font-weight: 500;
-    }
-    .contact-line { display: block; margin-top: 16px; }
-    .footer-social {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 28px;
-    }
-    .footer-social a {
-      width: 53px;
-      height: 53px;
-      display: grid;
-      place-items: center;
-      border: none;
-      background: none;
-    }
-    .footer-social a img {
-      width: 53px;
-      height: 53px;
-    }
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      justify-content: flex-end;
-      padding-bottom: 8px;
-    }
-    .footer-right h3 {
-      font-size: clamp(32px, 3.3vw, 56px);
-      font-weight: 600;
-      color: rgba(255,255,255,.58);
-      letter-spacing: 0;
-      margin-bottom: 16px;
-    }
-    .footer-right p {
-      width: min(465px, 100%);
-      font-family: "DM Sans", sans-serif;
-      font-size: 32px;
-      font-weight: 400;
-      font-style: normal;
-      color: #212146;
-      line-height: 1;
-      letter-spacing: 0;
-      text-align: right;
-      margin-bottom: 36px;
-    }
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .footer-inner .footer-actions a,
-    .footer-inner .footer-actions a:link,
-    .footer-inner .footer-actions a:visited,
-    .footer-inner .footer-actions a:any-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 51px;
-      padding: 0 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #212146;
-      -webkit-text-fill-color: #212146;
-      background: transparent;
-      transition: background .2s ease, color .2s ease, -webkit-text-fill-color .2s ease;
-    }
-    .footer-inner .footer-actions a:hover {
-      background: var(--navy);
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
-    }
+    .footer-card { position: relative; z-index: 1; margin-top: 16px; }
+    .footer-inner { background: rgba(255,255,255,.2); padding: 40px var(--gutter); display: flex; justify-content: space-between; gap: 40px; max-width: var(--max); margin: 0 auto; }
+    .footer-logo { height: 139px; width: auto; margin-bottom: 27px; }
+    .footer-menu { display: flex; flex-direction: column; gap: 12px; }
+    .footer-menu a { font-size: 15px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; line-height: 26px; }
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 16px; font-size: 20px; }
+    .footer-right h3 { font-size: clamp(30px, 2.3vw, 40px); font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .footer-right address { font-style: normal; }
+    .footer-social { display: flex; gap: 30px; margin-top: 8px; }
+    .footer-social img { width: 53px; height: 53px; }
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 1100px) {
-      .hero { min-height: auto; }
-      .hero-canvas {
-        aspect-ratio: auto;
-        min-height: 0;
-        overflow: visible;
-        padding: 40px var(--gutter) 48px;
-      }
-      .hero-grid {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        top: auto;
-        left: auto;
-        object-fit: cover;
-        opacity: .55;
-      }
-      .hero-copy,
-      .hero-art,
-      .hero-aside,
-      .hero-learn,
-      .banner {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: auto;
-        height: auto;
-      }
-      .hero-copy { width: min(479px, 100%); }
-      .hero-copy h1 { font-size: 36px; }
-      .hero-art {
-        width: min(834px, 90%);
-        height: auto;
-        aspect-ratio: 1;
-        margin: 12px auto;
-        display: block;
-      }
-      .hero-aside {
-        width: min(420px, 100%);
-        margin-top: 12px;
-        color: var(--navy);
-      }
-      .hero-aside p { font-size: 14px; }
-      .hero-learn.btn-outline {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: auto;
-        min-width: 151px;
-        height: 51px;
-        padding: 0 30px;
-        font-size: 11px;
-        letter-spacing: 1.6px;
-        margin-top: 16px;
-        color: var(--navy);
-        border-color: var(--navy);
-      }
-      .hero-learn.btn-outline:hover {
-        background: var(--navy);
-        color: #fff;
-      }
-      .banner {
-        width: 100%;
-        margin-top: 40px;
-      }
-      .banner-card {
-        min-height: 0;
-        height: auto;
-        padding: 48px 32px;
-      }
-      .banner-cluster { gap: 14px; }
-      .banner-row {
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-      .banner-card h2 {
-        font-size: clamp(36px, 8vw, 64px);
-        white-space: normal;
-      }
-      .banner-tag {
-        width: min(288px, 100%);
-        font-size: 20.72px;
-      }
-      .banner-card .btn-outline {
-        width: min(584px, 100%);
-        height: 50px;
-        font-size: 14.5px;
-      }
-      .footer-inner { grid-template-columns: 1fr; min-height: 0; padding: 40px 28px; }
-      .footer-right { align-items: flex-start; text-align: left; }
-      .stats-grid { grid-template-columns: 1fr; gap: 48px; padding: 80px var(--gutter); }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 24px; padding-bottom: 56px; }
+      .hero-art { max-width: 600px; margin: 0 auto; }
+      .why-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: none; gap: 12px; }
+      .why-card { grid-area: auto; }
+      .why-since, .why-end { grid-column: 1 / -1; }
+      .why-since { order: 1; } .why-service { order: 2; } .why-trust { order: 3; } .why-end { order: 4; }
+      .why { padding: 64px var(--gutter); }
+      .why-card { padding: 20px 16px; justify-content: flex-start; }
+      .why-since { justify-content: center; }
+      .why-card h3 { font-size: clamp(16px, 3.6vw, 22px); }
+      .why-end { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (max-width: 700px) {
+      .banner-row, .banner-row:first-child { gap: 14px; justify-content: space-between; }
+      .banner-card h2 { white-space: normal; font-size: 34px; max-width: 200px; }
+      .banner-row:last-child h2 { text-align: right; }
+      .banner-tag { max-width: 150px; font-size: 14px; }
+      .banner-card .btn-outline { flex: 0 1 auto; padding: 0 16px; font-size: 12px; height: 42px; }
+      .footer-inner { flex-direction: column; }
+      .footer-logo { height: 90px; }
+      .footer-right { align-items: flex-start; text-align: left; font-size: 15px; }
+      .offer-card { flex-basis: 100%; width: 100%; }
     }
     @media (max-width: 860px) {
       nav.links {
@@ -765,29 +419,30 @@ $vits = get_stylesheet_directory_uri();
   </header>
 
   <section class="hero" id="top">
-    <div class="hero-canvas">
-      <img class="hero-bg" src="<?php echo esc_url( $vits ); ?>/assets/hero-bg.png" alt="">
-      <img class="hero-grid" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
-      <div class="hero-copy">
-        <h1>Build A business that<br>technology can’t hold back.</h1>
-      </div>
-      <img class="hero-art" src="<?php echo esc_url( $vits ); ?>/assets/Banner_1.png" alt="Isometric technology cubes">
-      <div class="hero-aside">
+    <img class="hero-bg" src="<?php echo esc_url( $vits ); ?>/assets/home/hero-keyboard.jpg" alt="">
+    <div class="hero-inner">
+      <img class="hero-art" src="<?php echo esc_url( $vits ); ?>/assets/home/hero-cubes.png" width="770" height="752" alt="Infra, Connect, Systems, Transform, Integrate, Secure">
+      <div>
+        <h1>Build A business that<br>technology can’t hold back</h1>
         <p>For over 30 years, we have been integrating AV and IT to help organisations connect, communicate and operate smarter.</p>
         <p>From strategy and consultation to design, integration and lifecycle support, we bring together world class technology and deep industry expertise to deliver solutions that work seamlessly and evolve with your business.</p>
-        <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="btn-outline hero-learn">Learn More</a>
+        <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" class="btn-outline">Explore More</a>
       </div>
-      <div class="banner">
-        <div class="banner-card">
-          <div class="banner-cluster">
-            <div class="banner-row">
-              <h2>Designed to perform</h2>
-              <p class="banner-tag">Technology that works behind your business.</p>
-            </div>
-            <div class="banner-row">
-              <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn-outline">Explore Our Solutions</a>
-              <h2>Built to last</h2>
-            </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap">
+      <div class="banner-card">
+        <img class="banner-globe" src="<?php echo esc_url( $vits ); ?>/assets/home/globe.png" alt="">
+        <div class="banner-cluster">
+          <div class="banner-row">
+            <h2>Designed to perform</h2>
+            <p class="banner-tag">Technology that works behind your business.</p>
+          </div>
+          <div class="banner-row">
+            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn-outline">Explore Our Solutions</a>
+            <h2>Built to last</h2>
           </div>
         </div>
       </div>
@@ -803,13 +458,13 @@ $vits = get_stylesheet_directory_uri();
       <div class="offer-track-wrap">
         <div class="offer-track" id="offerTrack">
           <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/retail.svg" alt="Infrastructure Deployment"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/infrastructure.svg" alt="Annual Maintenance &amp; FMS Support"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/amc.svg" alt="Modular Data Centres"></article>
           <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/datacentre.svg" alt="Retail"></article>
           <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/security.svg" alt="Security, Surveillance &amp; Video Analytics"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/banking.svg" alt="Banking"></article>
-          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/networking.svg" alt="Networking"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/infrastructure.svg" alt="Annual Maintenance &amp; FMS Support"></article>
           <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/av.svg" alt="Audio Visual Solutions"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/networking.svg" alt="Networking"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/banking.svg" alt="Banking"></article>
+          <article class="offer-card"><img src="<?php echo esc_url( $vits ); ?>/assets/offerings/amc.svg" alt="Modular Data Centres"></article>
         </div>
         <div class="offer-nav">
           <div class="arrows">
@@ -825,21 +480,15 @@ $vits = get_stylesheet_directory_uri();
     </div>
   </section>
 
-  <section class="stats">
-    <img class="stats-grid-bg" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
-    <div class="stats-grid">
-      <div>
-        <div class="stat-label">Happy Clients</div>
-        <div class="stat-num" data-target="857">0+</div>
-      </div>
-      <div>
-        <div class="stat-label">Finished Projects</div>
-        <div class="stat-num" data-target="934">0+</div>
-      </div>
-      <div>
-        <div class="stat-label">Skilled Experts</div>
-        <div class="stat-num" data-target="100">0+</div>
-      </div>
+  <section class="why">
+    <h2>Why Choose Us?</h2>
+    <div class="why-grid">
+      <div class="why-card why-industry"><h3>Industry<br>Partnership</h3><p>Strong Associations With Leading OEMs And Industry Bodies.</p></div>
+      <div class="why-card why-flexible"><h3>Flexible &amp;<br>Scalable</h3><p>Tailor-Made Solutions That Adapt To Evolving Business Needs.</p></div>
+      <div class="why-card why-since"><h3>Since</h3><div class="why-year">1995</div><p>Three Decades Of Experience In<br>Delivering Technology Solutions.</p><span class="why-iso">ISO 9001:2015 Registered</span></div>
+      <div class="why-card why-service"><h3>Committed Service</h3><p>Responsive Support And Dependable Service Throughout The Journey.</p></div>
+      <div class="why-card why-trust"><h3>Built On Trust</h3><p>Long-Standing Customer Relationships Built On Reliability &amp; Commitment.</p></div>
+      <div class="why-card why-end"><h3>End-To-End Solutions</h3><p>From Consultation And Deployment<br>To Integration And Ongoing Support.</p></div>
     </div>
   </section>
 
@@ -869,20 +518,26 @@ $vits = get_stylesheet_directory_uri();
     </div>
     <img class="cta-grid" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
     <h2 class="cta-heading">Ready For A Smarter Tomorrow?</h2>
-    <div class="wrap footer-card">
+    <div class="footer-card">
       <div class="footer-inner">
         <div>
           <img src="<?php echo esc_url( $vits ); ?>/assets/logo.svg" alt="VITS" class="footer-logo">
-          <div class="footer-label">CONTACT</div>
-          <address>
-            Venkatesh IT Solutions Pvt Ltd<br>
-            10, Chowringhee Lane<br>
-            Sati Nivas - 1st Floor<br>
-            Kolkata - 700016
-          </address>
-          <a class="contact-line" href="tel:+918100284967">+91 81002 84967</a>
-          <a class="contact-line" href="tel:+919830800406">+91 98308 00406</a>
-          <a class="contact-line" href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
+          <nav class="footer-menu" aria-label="Footer">
+            <a href="#top">Home</a>
+            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
+            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
+            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a>
+          </nav>
+        </div>
+        <div class="footer-right">
+          <h3>Reach Out To Us</h3>
+          <address>Sati Nivas, Flat 1A, 10 Chowringhee Lane.<br>Kolkata - 700016, West Bengal, India.</address>
+          <div>
+            <a href="tel:+918100284967">+91 8100284967</a><br>
+            <a href="tel:+919830800406">+91 9830800406</a><br>
+            <a href="tel:+919830013335">+91 9830013335</a>
+          </div>
+          <a href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
           <div class="footer-social">
             <a href="https://www.instagram.com/venkatesh_itsolutions?stkn=YTZ5bTV4NXprcGNl" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
               <img src="<?php echo esc_url( $vits ); ?>/assets/icon-instagram.svg" alt="" width="53" height="53">
@@ -890,15 +545,6 @@ $vits = get_stylesheet_directory_uri();
             <a href="https://www.facebook.com/share/1D53y5ibPW/?mibextid=wwXIfr" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
               <img src="<?php echo esc_url( $vits ); ?>/assets/icon-facebook.svg" alt="" width="53" height="53">
             </a>
-          </div>
-        </div>
-        <div class="footer-right">
-          <h3>Reach Out To Us</h3>
-          <p>Our team is here to provide prompt and helpful assistance!</p>
-          <div class="footer-actions">
-            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
-            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
-            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Let’s Connect</a>
           </div>
         </div>
       </div>
@@ -952,28 +598,6 @@ $vits = get_stylesheet_directory_uri();
       updateArrows();
     })();
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animateStat = (el) => {
-      const target = parseInt(el.dataset.target, 10);
-      if (prefersReduced) { el.textContent = target + "+"; return; }
-      const start = performance.now();
-      const duration = 1200;
-      const step = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        el.textContent = Math.floor(progress * target) + "+";
-        if (progress < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateStat(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    document.querySelectorAll(".stat-num").forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
