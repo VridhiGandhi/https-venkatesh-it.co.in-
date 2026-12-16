@@ -361,7 +361,111 @@ $vits = get_stylesheet_directory_uri();
     .footer-social img { width: 53px; height: 53px; }
 
 
+    .why-blob {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: -40px;
+      width: 2021px;
+      height: 1381px;
+      max-width: none;
+      transform: translateX(calc(-50% + 46px));
+      pointer-events: none;
+      z-index: 0;
+    }
+    .why-blob img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      display: block;
+      object-fit: cover;
+    }
+    .why {
+      position: relative;
+      z-index: 1;
+      scroll-margin-top: 110px;
+      background: #fff;
+      padding: 72px 0 24px;
+      overflow: visible;
+    }
+    .why h2 {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      font-size: clamp(36px, 3.4vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .why-stage {
+      position: relative;
+      width: min(1728px, 100%);
+      margin: 0 auto;
+      aspect-ratio: 1728 / 760;
+    }
+    .why-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .why-wave-left {
+      left: 0;
+      top: 18%;
+      width: 36.4%;
+    }
+    .why-wave-right {
+      left: 65.45%;
+      top: 62.4%;
+      width: 39.8%;
+    }
+    .why-circle {
+      position: absolute;
+      width: 21.686%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: clamp(14px, 1.15vw, 20px);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .why-circle.filled {
+      background: #E9EDF5;
+      z-index: 2;
+    }
+    .why-circle.outline {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px #667EE5;
+      z-index: 1;
+    }
+    .why-circle.flexibility { left: 30.68%; top: 8.82%; }
+    .why-circle.knowledge { left: 45.6%; top: 5.4%; }
+    .why-circle.experience { left: 26.47%; top: 34.64%; }
+    .why-circle.quality { left: 48.29%; top: 44.34%; }
+    .why-label {
+      position: absolute;
+      z-index: 3;
+      width: 21.686%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: clamp(14px, 1.15vw, 20px);
+      font-weight: 500;
+      pointer-events: none;
+    }
+    .why-label.flexibility { left: 30.68%; top: 8.82%; }
+    .why-label.knowledge { left: 45.6%; top: 5.4%; transform: translate(16%, 2%); }
+    .why-label.experience { left: 26.47%; top: 34.64%; transform: translate(-14%, 4%); }
+    .why-label.quality { left: 48.29%; top: 44.34%; }
+
     @media (max-width: 1100px) {
+      .why-blob { width: 140%; height: 900px; top: -40px; }
       .about-hero { min-height: 0; }
       .about-globe { position: absolute; top: 0; width: 100%; height: auto; }
       .about-wash { width: 160%; height: 78%; top: 0; }
@@ -525,7 +629,7 @@ $vits = get_stylesheet_directory_uri();
   </section>
 
   <div class="finale">
-    <div class="cta-blob" aria-hidden="true">
+    <div class="why-blob" aria-hidden="true">
       <img src="<?php echo esc_url( $vits ); ?>/assets/element.svg" alt="">
     </div>
   <section class="why" aria-labelledby="why-choose">
