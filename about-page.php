@@ -292,249 +292,74 @@ $vits = get_stylesheet_directory_uri();
       overflow: hidden;
       background: #fff;
     }
+    /* ---------- CTA / FOOTER ---------- */
     .cta-section {
       position: relative;
-      z-index: 1;
       overflow: hidden;
-      margin-top: 72px;
-      padding: 0 0 48px;
+      padding: 0;
       scroll-margin-top: 110px;
       background:
         linear-gradient(180deg, #ffffff 0%, #ffffff 6%, rgba(255,255,255,.7) 16%, rgba(255,255,255,0) 38%),
         linear-gradient(115deg, #FA5304 0%, #c56b8a 22%, #2C75CF 48%, #d9785c 78%, #FA5304 100%);
     }
     .cta-blob {
-      display: none;
       position: absolute;
       left: 50%;
-      bottom: -40px;
-      width: 2021px;
-      height: 1381px;
+      top: 8%;
+      width: 140%;
+      height: 110%;
       max-width: none;
-      transform: translateX(calc(-50% + 46px));
+      transform: translateX(-50%);
       pointer-events: none;
       z-index: 0;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
     }
-    .cta-blob img {
+    .cta-blob svg {
       width: 100%;
       height: 100%;
       max-width: none;
       display: block;
-      object-fit: cover;
+      filter: blur(48px);
     }
     .cta-grid {
       position: absolute;
       left: 50%;
-      top: 57px;
-      width: min(1728px, 100vw);
+      top: 18%;
+      width: min(100%, 1728px);
       height: 603px;
       transform: translateX(-50%);
       object-fit: fill;
-      opacity: 1;
+      opacity: .62;
       pointer-events: none;
       z-index: 0;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 24%);
     }
     .cta-heading {
       position: relative;
       z-index: 1;
       width: min(100%, var(--max));
-      margin: 0 auto 28px;
-      padding: 120px var(--gutter) 0;
+      margin: 0 auto 16px;
+      padding: 140px var(--gutter) 0;
       text-align: center;
       font-size: clamp(32px, 4.63vw, 80px);
       font-weight: 600;
       letter-spacing: 0;
       line-height: 1.05;
-      color: rgba(255, 255, 255, 0.65);
+      color: rgba(255, 255, 255, 0.78);
     }
-    .footer-card { position: relative; z-index: 1; }
-    .footer-inner {
-      position: relative;
-      z-index: 1;
-      background: rgba(255,255,255,.2);
-      border-radius: 29px;
-      min-height: 583px;
-      padding: 48px 56px 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-    .footer-logo { height: 86px; width: auto; margin-bottom: 36px; }
-    .footer-label {
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: .04em;
-      margin-bottom: 22px;
-    }
-    .footer-inner address,
-    .footer-inner .contact-line {
-      font-style: normal;
-      color: #fff;
-      font-size: 24px;
-      line-height: 1.45;
-      font-weight: 500;
-    }
-    .contact-line { display: block; margin-top: 16px; }
-    .footer-social {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 28px;
-    }
-    .footer-social a {
-      width: 53px;
-      height: 53px;
-      display: grid;
-      place-items: center;
-    }
-    .footer-social a img { width: 53px; height: 53px; }
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      justify-content: flex-end;
-      padding-bottom: 8px;
-    }
-    .footer-right h3 {
-      font-size: clamp(32px, 3.3vw, 56px);
-      font-weight: 600;
-      color: rgba(255,255,255,.58);
-      letter-spacing: 0;
-      margin-bottom: 16px;
-    }
-    .footer-right p {
-      width: min(465px, 100%);
-      font-size: 32px;
-      font-weight: 400;
-      color: #212146;
-      line-height: 1;
-      text-align: right;
-      margin-bottom: 36px;
-    }
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .footer-inner .footer-actions a,
-    .footer-inner .footer-actions a:link,
-    .footer-inner .footer-actions a:visited,
-    .footer-inner .footer-actions a:any-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 51px;
-      padding: 0 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #212146;
-      -webkit-text-fill-color: #212146;
-      background: transparent;
-      transition: background .2s ease, color .2s ease, -webkit-text-fill-color .2s ease;
-    }
-    .footer-inner .footer-actions a:hover {
-      background: var(--navy);
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
-    }
-    .footer-inner .footer-actions a.pill,
-    .footer-inner .footer-actions a.pill:link,
-    .footer-inner .footer-actions a.pill:visited,
-    .footer-inner .footer-actions a.pill:any-link {
-      background: var(--navy);
-      color: #ffffff;
-      -webkit-text-fill-color: #ffffff;
-    }
+    .footer-card { position: relative; z-index: 1; margin-top: 16px; }
+    .footer-inner { background: rgba(255,255,255,.2); padding: 40px var(--gutter); display: flex; justify-content: space-between; gap: 40px; max-width: var(--max); margin: 0 auto; }
+    .footer-logo { height: 139px; width: auto; margin-bottom: 27px; }
+    .footer-menu { display: flex; flex-direction: column; gap: 12px; }
+    .footer-menu a { font-size: 15px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; line-height: 26px; }
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 16px; font-size: 20px; }
+    .footer-right h3 { font-size: clamp(30px, 2.3vw, 40px); font-weight: 600; color: #fff; margin-bottom: 8px; }
+    .footer-right address { font-style: normal; }
+    .footer-social { display: flex; gap: 30px; margin-top: 8px; }
+    .footer-social img { width: 53px; height: 53px; }
 
-    .why {
-      position: relative;
-      z-index: 1;
-      scroll-margin-top: 110px;
-      background: #fff;
-      padding: 72px 0 24px;
-      overflow: visible;
-    }
-    .why h2 {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      font-size: clamp(36px, 3.4vw, 52px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--blue);
-      margin-bottom: 8px;
-    }
-    .why-stage {
-      position: relative;
-      width: min(1728px, 100%);
-      margin: 0 auto;
-      aspect-ratio: 1728 / 760;
-    }
-    .why-wave {
-      position: absolute;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .why-wave-left {
-      left: 0;
-      top: 18%;
-      width: 36.4%;
-    }
-    .why-wave-right {
-      left: 65.45%;
-      top: 62.4%;
-      width: 39.8%;
-    }
-    .why-circle {
-      position: absolute;
-      width: 21.686%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      font-size: clamp(14px, 1.15vw, 20px);
-      font-weight: 500;
-      text-align: center;
-      line-height: 1.2;
-    }
-    .why-circle.filled {
-      background: #E9EDF5;
-      z-index: 2;
-    }
-    .why-circle.outline {
-      background: transparent;
-      box-shadow: inset 0 0 0 1px #667EE5;
-      z-index: 1;
-    }
-    .why-circle.flexibility { left: 30.68%; top: 8.82%; }
-    .why-circle.knowledge { left: 45.6%; top: 5.4%; }
-    .why-circle.experience { left: 26.47%; top: 34.64%; }
-    .why-circle.quality { left: 48.29%; top: 44.34%; }
-    .why-label {
-      position: absolute;
-      z-index: 3;
-      width: 21.686%;
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      font-size: clamp(14px, 1.15vw, 20px);
-      font-weight: 500;
-      pointer-events: none;
-    }
-    .why-label.flexibility { left: 30.68%; top: 8.82%; }
-    .why-label.knowledge { left: 45.6%; top: 5.4%; transform: translate(16%, 2%); }
-    .why-label.experience { left: 26.47%; top: 34.64%; transform: translate(-14%, 4%); }
-    .why-label.quality { left: 48.29%; top: 44.34%; }
 
     @media (max-width: 1100px) {
       .about-hero { min-height: 0; }
@@ -584,11 +409,6 @@ $vits = get_stylesheet_directory_uri();
       .card-media,
       .card-startups { grid-column: auto; grid-row: auto; }
       .why-circle { font-size: 15px; }
-      .cta-blob { width: 140%; height: 900px; top: -40px; }
-      .footer-inner { grid-template-columns: 1fr; min-height: 0; padding: 40px 28px; }
-      .footer-right { align-items: flex-start; text-align: left; }
-      .footer-right p { text-align: left; }
-      .footer-actions { justify-content: flex-start; flex-wrap: wrap; }
     }
     @media (max-width: 860px) {
       nav.links {
@@ -617,6 +437,11 @@ $vits = get_stylesheet_directory_uri();
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; animation: none !important; }
+    }
+    @media (max-width: 700px) {
+      .footer-inner { flex-direction: column; }
+      .footer-logo { height: 90px; }
+      .footer-right { align-items: flex-start; text-align: left; font-size: 15px; }
     }
   </style>
 </head>
@@ -720,22 +545,47 @@ $vits = get_stylesheet_directory_uri();
   </section>
 
   <section class="cta-section" id="contact">
+    <div class="cta-blob" aria-hidden="true">
+      <svg width="2021" height="1188" viewBox="0 0 1728 1381" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#ctaElementBlur)">
+          <rect x="-200" y="180" width="2200" height="1400" fill="url(#ctaElementGrad)"/>
+        </g>
+        <defs>
+          <filter id="ctaElementBlur" x="-501" y="0" width="2821" height="1988" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+            <feGaussianBlur stdDeviation="200" result="effect1_foregroundBlur"/>
+          </filter>
+          <linearGradient id="ctaElementGrad" x1="41.5" y1="638.5" x2="787.641" y2="2018.45" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FA5304"/>
+            <stop offset="0.370192" stop-color="#2C75CF"/>
+            <stop offset="0.783654" stop-color="#FA5304"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <img class="cta-grid" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
     <h2 class="cta-heading">Ready For A Smarter Tomorrow?</h2>
-    <div class="wrap footer-card">
-      <img class="cta-grid" src="<?php echo esc_url( $vits ); ?>/assets/grid.svg" alt="">
+    <div class="footer-card">
       <div class="footer-inner">
         <div>
           <img src="<?php echo esc_url( $vits ); ?>/assets/logo.svg" alt="VITS" class="footer-logo">
-          <div class="footer-label">CONTACT</div>
-          <address>
-            Venkatesh IT Solutions Pvt Ltd<br>
-            10, Chowringhee Lane<br>
-            Sati Nivas - 1st Floor<br>
-            Kolkata - 700016
-          </address>
-          <a class="contact-line" href="tel:+918100284967">+91 81002 84967</a>
-          <a class="contact-line" href="tel:+919830800406">+91 98308 00406</a>
-          <a class="contact-line" href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
+          <nav class="footer-menu" aria-label="Footer">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
+            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
+            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
+            <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a>
+          </nav>
+        </div>
+        <div class="footer-right">
+          <h3>Reach Out To Us</h3>
+          <address>Sati Nivas, Flat 1A, 10 Chowringhee Lane.<br>Kolkata - 700016, West Bengal, India.</address>
+          <div>
+            <a href="tel:+918100284967">+91 8100284967</a><br>
+            <a href="tel:+919830800406">+91 9830800406</a><br>
+            <a href="tel:+919830013335">+91 9830013335</a>
+          </div>
+          <a href="mailto:admin@venkatesh-it.co.in">admin@venkatesh-it.co.in</a>
           <div class="footer-social">
             <a href="https://www.instagram.com/venkatesh_itsolutions?stkn=YTZ5bTV4NXprcGNl" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
               <img src="<?php echo esc_url( $vits ); ?>/assets/icon-instagram.svg" alt="" width="53" height="53">
@@ -745,19 +595,9 @@ $vits = get_stylesheet_directory_uri();
             </a>
           </div>
         </div>
-        <div class="footer-right">
-          <h3>Reach Out To Us</h3>
-          <p>Our team is here to provide prompt and helpful assistance!</p>
-          <div class="footer-actions">
-            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
-            <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
-            <a class="pill" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Let’s Connect</a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
-  </div>
 
   <script>
     const burger = document.getElementById("burgerBtn");
