@@ -548,6 +548,11 @@ $vits = get_stylesheet_directory_uri();
       .footer-right { align-items: flex-start; text-align: left; font-size: 15px; }
     }
   </style>
+<style>
+  /* tablet widths: the text card was pushed off the left edge */
+  @media (max-width: 1100px) { .about-bottom { transform: none; } }
+</style>
+<?php include __DIR__ . '/inc/figma-shared.php'; ?>
 </head>
 <body <?php body_class(); ?>>
   <header class="nav">

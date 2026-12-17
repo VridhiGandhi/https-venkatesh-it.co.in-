@@ -245,6 +245,26 @@ $vits = get_stylesheet_directory_uri();
     @keyframes vits-rise { from { opacity: 0; transform: translateY(48px); } }
     @media (prefers-reduced-motion: reduce) { body.is-done .done > * { animation: none; } }
   </style>
+<style>
+  /* Contact: as in Figma */
+  @media (min-width: 801px) {
+    .contact-inner { padding-bottom: calc(245 * var(--s)); }
+    body:not(.is-done) .bg-grid { opacity: .55; }
+    .form-label { text-shadow: 0 1px 12px rgba(33,33,70,.45); }
+  }
+  @media (min-width: 801px) and (max-width: 1500px) {
+    .form-label { color: var(--blue); text-shadow: none; }
+    body:not(.is-done) .bg-gradient { height: calc(100% - 226 * var(--s)); }
+  }
+  @media (max-width: 800px) {
+    body:not(.is-done) .bg-gradient { top: 70px; height: calc(100% - 70px); background: linear-gradient(180deg, #fde0d3 0%, #fca680 13%, #ec9c83 27%, #b99398 43%, #8d92b4 58%, #5c86c6 82%, #8c7f9b 100%); }
+    body:not(.is-done) .bg-grid { opacity: .5; }
+    .presence h2 { font-size: 36px; }
+    .contact-bar .sep { display: inline; }
+    .contact-bar .sep ~ .sep { display: none; }
+  }
+</style>
+<?php include __DIR__ . '/inc/figma-shared.php'; ?>
 </head>
 <body>
   <div class="bg-wrap" aria-hidden="true"><div class="bg-gradient"></div><div class="bg-grid"></div></div>
@@ -388,7 +408,7 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
         })
         .catch(() => {
           stopSending();
-          error.textContent = "Could not reach the server. Start the local site and try again.";
+          error.textContent = "Could not send your message. Please try again, or email admin@venkatesh-it.co.in.";
           error.classList.add("show");
         });
     });
