@@ -418,6 +418,41 @@ $vits = get_stylesheet_directory_uri();
     .offer-card:hover { box-shadow: -6px -6px 24px rgba(33,33,110,.45), 6px 8px 24px rgba(255,120,80,.55); }
     .offer-card:hover img + img { opacity: 1; }
   </style>
+<style>
+  /* Home: desktop spacing as in Figma */
+  @media (min-width: 861px) {
+    .banner { padding-bottom: calc(170 * min(100vw, 1728px) / 1728); background: linear-gradient(180deg, rgba(255,255,255,0) 72%, #fff 100%), linear-gradient(180deg, #c98a80 0%, rgba(255,255,255,0) 100%), linear-gradient(105deg, #8f9bd0 0%, #7a86c4 40%, #f2763f 100%); }
+    .offer-head { margin-bottom: calc(76 * min(100vw, 1728px) / 1728); }
+    .offer-track { --offer-gap: calc(60 * min(100vw, 1728px) / 1728); }
+    .offer-card { flex-basis: calc((100% - 3 * var(--offer-gap)) / 4.27); width: calc((100% - 3 * var(--offer-gap)) / 4.27); }
+    .offer-nav { margin-top: calc(74 * min(100vw, 1728px) / 1728); }
+    .offerings { padding-bottom: calc(200 * min(100vw, 1728px) / 1728); }
+    .partners { padding-top: calc(157 * min(100vw, 1728px) / 1728); background: #fff; }
+  }
+  .m-br { display: none; }
+  /* Home: phone */
+  @media (max-width: 700px) {
+    .m-br { display: inline; }
+    .banner { background: linear-gradient(180deg, #c98a80 0%, #b59aab 45%, #f3ab8b 100%); }
+    .banner-card h2 { font-size: clamp(25px, 8.2vw, 34px); line-height: 1.1; white-space: nowrap; }
+    .banner-card .banner-row { justify-content: space-between; gap: 10px; width: 100%; }
+    .banner-cluster { width: 100%; }
+    .banner-card { padding-left: 16px; padding-right: 16px; }
+    .banner-tag { font-size: 13px; text-align: right; }
+    .banner-row:last-child h2 { text-align: right; }
+    .banner-card .btn-outline { flex: 0 1 auto; padding: 0 14px; font-size: 11px; height: 42px; }
+    .offerings { background: linear-gradient(180deg, #f3ab8b 0%, #fbe0d3 45%, #fff 100%); padding-top: 56px; }
+    .offerings .wrap { display: flex; flex-direction: column; }
+    .offer-head { display: contents; }
+    .offer-head h2 { order: 1; text-align: center; margin-bottom: 36px; }
+    .offer-track-wrap { order: 2; }
+    .offer-head .pill-solid { order: 3; align-self: center; margin-top: 34px; }
+    .offer-nav { margin-top: 24px; }
+    .partners { overflow: hidden; padding: 72px 0 40px; }
+    .partners img { width: 260%; max-width: none; margin-left: -80%; }
+  }
+</style>
+<?php include __DIR__ . '/inc/figma-shared.php'; ?>
 </head>
 <body <?php body_class(); ?>>
   <header class="nav">
@@ -456,12 +491,12 @@ $vits = get_stylesheet_directory_uri();
         <img class="banner-globe" src="<?php echo esc_url( $vits ); ?>/assets/home/globe.png" alt="">
         <div class="banner-cluster">
           <div class="banner-row">
-            <h2>Designed to perform</h2>
+            <h2>Designed<br class="m-br"> to perform</h2>
             <p class="banner-tag">Technology that works behind your business.</p>
           </div>
           <div class="banner-row">
             <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn-outline">Explore Our Solutions</a>
-            <h2>Built to last</h2>
+            <h2>Built<br class="m-br"> to last</h2>
           </div>
         </div>
       </div>
