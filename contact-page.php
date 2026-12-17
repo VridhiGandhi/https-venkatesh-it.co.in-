@@ -408,7 +408,7 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
         })
         .catch(() => {
           stopSending();
-          error.textContent = "Could not reach the server. Start the local site and try again.";
+          error.textContent = "Could not send your message. Please try again, or email admin@venkatesh-it.co.in.";
           error.classList.add("show");
         });
     });
