@@ -208,12 +208,19 @@ $vits = get_stylesheet_directory_uri();
     .mid-title br { display: none; }
   }
   @media (hover: hover) { .card:hover h2, .card:hover p { color: #86a0f5; } }
-  /* the page gradient runs on behind the footer, as in Figma */
-  @media (min-width: 861px) { .bg-gradient { height: calc(100% - 190 * var(--s)); } }
-  @media (min-width: 861px) { .footer-right h3 { text-shadow: 0 1px 12px rgba(33,33,70,.45); } }
-  .cta-section { background: transparent; margin-top: 0; }
-  .cta-blob, .cta-grid { display: none; }
-  @media (max-width: 860px) { .bg-gradient { background: linear-gradient(180deg, rgba(255,255,255,0) 0, #f4ab8c 12%, #b49aa8 24%, #7190cb 34%, #8ca3d2 55%, #e9b3a0 78%, #c99a98 90%, #f2c6b4 100%); } }
+  /* footer is the same as Home and About Us, so the page gradient stops above it */
+  .cta-section { margin-top: 0; }
+  @media (min-width: 861px) { .bg-gradient { height: calc(100% - 440 * var(--s) - 640px); } }
+  @media (max-width: 860px) { .bg-gradient { height: calc(100% - 240px - 900px); } }
+
+  /* phone: swipe through the offerings one card at a time */
+  @media (max-width: 860px) {
+    main { padding-bottom: 40px; }
+    .grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .grid::-webkit-scrollbar { display: none; }
+    .grid .card { flex: 0 0 88%; scroll-snap-align: center; scroll-snap-stop: always; }
+    .grid .card.reveal { opacity: 1; transform: none; }
+  }
 </style>
 <?php include __DIR__ . '/inc/figma-shared.php'; ?>
 </head>
