@@ -207,15 +207,19 @@ $vits = get_stylesheet_directory_uri();
     .mid-title { text-align: right; }
     .mid-title br { display: none; }
   }
-  @media (hover: hover) { .card:hover h2, .card:hover p { color: #86a0f5; } }
-  /* footer is the same as Home and About Us, so the page gradient stops above it */
-  .cta-section { margin-top: 0; }
-  @media (min-width: 861px) { .bg-gradient { height: calc(100% - 440 * var(--s) - 640px); } }
-  @media (max-width: 860px) { .bg-gradient { height: calc(100% - 240px - 900px); } }
+  @media (hover: hover) {
+    .card:hover { background: linear-gradient(45deg, #001E42 0%, #1F1F1F 100%); border-color: #667EE5; box-shadow: -10px -10px 40px rgba(110,99,217,.45), 0 12px 40px rgba(120,99,224,.35), 14px 14px 44px rgba(246,88,26,.5); }
+    .card:hover h2, .card:hover p { color: #86a0f5; }
+  }
+  /* designer's exported background */
+  @media (min-width: 861px) { main { padding-bottom: calc(280 * var(--s)); } }
+  .bg-grid { display: none; }
+  .bg-gradient { top: calc(440 * var(--s)); height: calc(2634 * var(--s)); background: url("<?php echo esc_url( $vits ); ?>/assets/bg/offering.webp") center top / 100% 100% no-repeat; }
+  @media (max-width: 860px) { .bg-gradient { top: 0; height: 100%; background: url("<?php echo esc_url( $vits ); ?>/assets/bg/offering-m.webp") center top / 100% 100% no-repeat; } }
 
   /* phone: swipe through the offerings one card at a time */
   @media (max-width: 860px) {
-    main { padding-bottom: 40px; }
+    main { padding-bottom: 140px; }
     .grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .grid::-webkit-scrollbar { display: none; }
     .grid .card { flex: 0 0 88%; scroll-snap-align: center; scroll-snap-stop: always; }

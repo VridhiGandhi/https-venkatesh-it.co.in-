@@ -34,8 +34,27 @@
   .pill-solid:hover::after, .pill-solid:active::after, .pill-solid:focus-visible::after { display: inline; }
   .offer-head .pill-solid:hover, .offer-head .pill-solid:active { background: var(--navy); color: #fff; box-shadow: none; }
 
-  /* ---------- Footer: lighter, navy social icons ---------- */
-  .footer-card { background: rgba(255,255,255,.3); }
+  /* ---------- Footer: designer's exported backgrounds (same on every page) ---------- */
+  .cta-section { --fs: calc(min(100vw, 1728px) / 1728); background: none; margin-top: calc(-240 * var(--fs)); }
+  .cta-blob, .cta-grid { display: none; }
+  .cta-heading {
+    margin: 0; padding: 0 var(--gutter) calc(34 * var(--fs)); min-height: calc(650 * var(--fs));
+    display: flex; align-items: flex-end; justify-content: center;
+    background: url("<?php echo esc_url( $vits ); ?>/assets/bg/footer-top.webp") center bottom / 100% 100% no-repeat;
+  }
+  .footer-card { margin-top: 0; background: url("<?php echo esc_url( $vits ); ?>/assets/bg/footer-bottom.webp") center / 100% 100% no-repeat; }
+  .footer-inner { background: none; }
+  @media (max-width: 860px) { .cta-section { margin-top: -100px; } .cta-heading { min-height: 300px; padding-bottom: 28px; } }
+
+  /* ---------- Home: Why Choose Us background ---------- */
+  .why { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/why.webp") center / cover no-repeat, #1e1f24; }
+  @media (max-width: 860px) { .why { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/why-m.webp") center / cover no-repeat, #1e1f24; } }
+
+  /* ---------- Home: banner card on phone ---------- */
+  @media (max-width: 700px) {
+    .banner-card { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/banner-m.webp") center / 100% 100% no-repeat; }
+    .banner-card .banner-globe { display: none; }
+  }
 </style>
 <script>
   document.addEventListener("DOMContentLoaded", function () {

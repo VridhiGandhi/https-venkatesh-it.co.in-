@@ -246,6 +246,15 @@ $vits = get_stylesheet_directory_uri();
     @media (prefers-reduced-motion: reduce) { body.is-done .done > * { animation: none; } }
   </style>
 <style>
+  /* Contact: designer's exported backgrounds */
+  .bg-gradient, .bg-grid { display: none !important; }
+  .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/contact.webp") center top / 100% 100% no-repeat; }
+  body.is-done .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/thanks.webp") center top / 100% 100% no-repeat; }
+  @media (max-width: 800px) {
+    .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/contact-m.webp") center top / 100% 100% no-repeat; }
+    body.is-done .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/thanks-m.webp") center top / 100% 100% no-repeat; }
+  }
+
   /* Contact: as in Figma */
   @media (min-width: 801px) {
     .contact-inner { padding-bottom: calc(245 * var(--s)); }
