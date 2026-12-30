@@ -250,7 +250,7 @@ $vits = get_stylesheet_directory_uri();
     }
 
     /* ---------- WHY CHOOSE US ---------- */
-    .why { background: url("<?php echo esc_url( $vits ); ?>/assets/grid.svg") center bottom / 100% auto no-repeat, linear-gradient(200deg, #1e1f24 25%, #021d45 58%, #1e1f24 85%); padding: 130px var(--gutter); color: #fff; }
+    .why { background: url("<?php echo esc_url( $vits ); ?>/assets/grid.svg") center bottom / 100% auto no-repeat, linear-gradient(200deg, #1e1f24 25%, #021d45 58%, #1e1f24 85%); padding: 130px var(--gutter); color: #fff; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%); }
     .why h2 { text-align: center; font-size: clamp(32px, 2.78vw, 48px); font-weight: 600; margin-bottom: 64px; }
     .why-grid { max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-areas: "industry since service" "industry since trust" "flexible since trust" "flexible end end"; grid-template-rows: 172px 72px 100px 172px; gap: 20px; }
     .why-card { background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; }
@@ -270,11 +270,37 @@ $vits = get_stylesheet_directory_uri();
     /* ---------- PARTNERS ---------- */
     .partners {
       background: #fff;
-      line-height: 0;
+      overflow: hidden;
+      padding: 72px 0 48px;
     }
-    .partners img {
-      width: 100%;
-      height: auto;
+    .partner-marquee {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 42s linear infinite;
+    }
+    .partner-row {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 0 28px;
+    }
+    .partner-logo {
+      height: 48px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+      filter: grayscale(0);
+    }
+    .partner-strip {
+      height: 56px;
+      max-width: none;
+    }
+    @keyframes partner-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .partner-marquee { animation: none; }
     }
 
     /* ---------- CTA / FOOTER ---------- */
@@ -427,7 +453,7 @@ $vits = get_stylesheet_directory_uri();
     .offer-card { flex-basis: calc((100% - 3 * var(--offer-gap)) / 4.27); width: calc((100% - 3 * var(--offer-gap)) / 4.27); }
     .offer-nav { margin-top: calc(74 * min(100vw, 1728px) / 1728); }
     .offerings { padding-bottom: calc(200 * min(100vw, 1728px) / 1728); }
-    .partners { padding-top: calc(157 * min(100vw, 1728px) / 1728); background: #fff; }
+    .partners { padding-top: calc(80 * min(100vw, 1728px) / 1728); background: #fff; }
   }
   .m-br { display: none; }
   /* Home: phone */
@@ -448,8 +474,9 @@ $vits = get_stylesheet_directory_uri();
     .offer-track-wrap { order: 2; }
     .offer-head .pill-solid { order: 3; align-self: center; margin-top: 34px; }
     .offer-nav { margin-top: 24px; }
-    .partners { overflow: hidden; padding: 72px 0 40px; }
-    .partners img { width: 260%; max-width: none; margin-left: -80%; }
+    .partners { overflow: hidden; padding: 56px 0 40px; }
+    .partner-logo { height: 40px; }
+    .partner-strip { height: 44px; }
   }
 </style>
 <?php include __DIR__ . '/inc/figma-shared.php'; ?>
@@ -546,8 +573,8 @@ $vits = get_stylesheet_directory_uri();
     </div>
   </section>
 
-  <section class="partners" id="about">
-    <img src="<?php echo esc_url( $vits ); ?>/assets/partners.svg" alt="Our partners: ASUS, Acer, HP, Wolfvision, Lenovo, Dell, Hewlett Packard Enterprise and Intel">
+  <section class="partners" id="about" aria-label="Our partners">
+    <?php include __DIR__ . '/inc/partner-track.php'; ?>
   </section>
 
   <section class="cta-section" id="contact">

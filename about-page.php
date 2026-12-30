@@ -216,12 +216,16 @@ $vits = get_stylesheet_directory_uri();
 
     .industries {
       position: relative;
-      background-color: #fff;
+      background-color: #050814;
       background-image:
-        linear-gradient(rgba(102, 126, 229, .14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(102, 126, 229, .14) 1px, transparent 1px);
-      background-size: 78px 78px;
+        linear-gradient(rgba(102, 126, 229, .28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(102, 126, 229, .28) 1px, transparent 1px);
+      background-repeat: repeat, repeat;
+      background-position: 0 0, 0 0;
+      background-size: 78px 78px, 78px 78px;
       padding: 28px 0 88px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
     }
     .industries-board {
       width: min(100%, var(--max));
@@ -252,10 +256,14 @@ $vits = get_stylesheet_directory_uri();
       margin-top: 8px;
       font-size: 16px;
       line-height: 1.45;
-      color: #212146;
+      color: #e9edf5;
     }
     .industry-card {
-      background: #E9EDF5;
+      background: rgba(233, 237, 245, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: none;
       border-radius: 29px;
       aspect-ratio: 1;
       display: flex;
@@ -287,6 +295,103 @@ $vits = get_stylesheet_directory_uri();
     .card-media { grid-column: 3; grid-row: 3; }
     .card-startups { grid-column: 4; grid-row: 3; }
 
+    .how-work {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 96px 0 88px;
+      background:
+        url("<?php echo esc_url( $vits ); ?>/assets/about-bg/how-we-work-web.png") center / cover no-repeat,
+        #050814;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .how-work h2 {
+      text-align: center;
+      font-size: clamp(32px, 3.4vw, 52px);
+      font-weight: 600;
+      color: #667EE5;
+      margin-bottom: 48px;
+    }
+    .phases {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .phase {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 16px;
+      padding: 24px 20px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: none;
+    }
+    .phase span {
+      display: block;
+      color: #667EE5;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .phase h3 {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .phase p {
+      font-size: 14px;
+      line-height: 1.4;
+      color: rgba(255,255,255,.86);
+    }
+    .our-clients {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 72px;
+      background:
+        url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-web.png") center / cover no-repeat,
+        linear-gradient(105deg, #fde7df, #e7eefb);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    .our-clients h2 {
+      text-align: center;
+      font-size: clamp(32px, 3.4vw, 52px);
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 40px;
+    }
+    .our-clients .partner-marquee {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 42s linear infinite;
+    }
+    .our-clients .partner-row {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 0 28px;
+    }
+    .our-clients .partner-logo {
+      height: 48px;
+      width: auto;
+      max-width: 200px;
+      object-fit: contain;
+    }
+    .our-clients .partner-strip {
+      height: 56px;
+      max-width: none;
+    }
+    @keyframes partner-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .our-clients .partner-marquee { animation: none; }
+    }
     .finale {
       position: relative;
       overflow: hidden;
@@ -513,6 +618,7 @@ $vits = get_stylesheet_directory_uri();
       .card-media,
       .card-startups { grid-column: auto; grid-row: auto; }
       .why-circle { font-size: 15px; }
+      .phases { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 860px) {
       nav.links {
@@ -537,6 +643,18 @@ $vits = get_stylesheet_directory_uri();
       }
       .burger { display: flex; }
       .about-globe { width: 140%; top: 8%; }
+      .industries {
+        background-size: 56px 56px, 56px 56px;
+      }
+      .how-work {
+        background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/how-we-work-mobile.png");
+        padding: 64px 0;
+      }
+      .phases { grid-template-columns: 1fr; }
+      .our-clients {
+        background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-mobile.png");
+        padding: 56px 0;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -574,7 +692,10 @@ $vits = get_stylesheet_directory_uri();
 
   <section class="about-hero">
     <div class="about-wash" aria-hidden="true"></div>
-    <img class="about-globe" src="<?php echo esc_url( $vits ); ?>/assets/about-globe-v2.png" alt="">
+    <picture>
+      <source media="(max-width: 860px)" srcset="<?php echo esc_url( $vits ); ?>/assets/about-bg/landing-mobile.png">
+      <img class="about-globe" src="<?php echo esc_url( $vits ); ?>/assets/about-bg/landing-web.png" alt="">
+    </picture>
     <div class="about-inner">
       <h1>Three Decades Of Expertise.<br>Technology Built Around Your Business.</h1>
       <div class="about-bottom">
@@ -633,6 +754,39 @@ $vits = get_stylesheet_directory_uri();
     </div>
   </section>
 
+  <section class="how-work" aria-labelledby="how-we-work">
+    <div class="wrap">
+      <h2 id="how-we-work">How We Work</h2>
+      <div class="phases">
+        <article class="phase">
+          <span>Phase 1</span>
+          <h3>Consultation &amp; Site Assessment</h3>
+          <p>Understanding business needs, site conditions and technical constraints before any design begins.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 2</span>
+          <h3>Design &amp; Bill of Quantities</h3>
+          <p>Detailed scoping, BOQ preparation &amp; solution architecture.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 3</span>
+          <h3>Procurement &amp; Supply</h3>
+          <p>Sourcing certified products from global technology partners for a reliable, future-ready stack.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 4</span>
+          <h3>Installation &amp; Integration</h3>
+          <p>On-site deployment, cabling, commissioning and systems integration by experienced engineers.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 5</span>
+          <h3>Testing, Handover &amp; Support</h3>
+          <p>Quality checks, user training and ongoing maintenance so the system stays ready to perform.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <div class="finale">
     <div class="why-blob" aria-hidden="true">
       <img src="<?php echo esc_url( $vits ); ?>/assets/element.svg" alt="">
@@ -651,6 +805,11 @@ $vits = get_stylesheet_directory_uri();
       <span class="why-label experience">Experience</span>
       <span class="why-label quality">Work Quality</span>
     </div>
+  </section>
+
+  <section class="our-clients" aria-labelledby="our-clients">
+    <h2 id="our-clients">Our Clients</h2>
+    <?php include __DIR__ . '/inc/partner-track.php'; ?>
   </section>
 
   <section class="cta-section" id="contact">

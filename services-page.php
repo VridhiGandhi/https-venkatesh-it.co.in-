@@ -63,7 +63,7 @@ $vits = get_stylesheet_directory_uri();
       background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(255,255,255,.12));
       border: 1px solid rgba(255,255,255,.5);
       -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 10px 40px rgba(60,80,150,.06);
+      box-shadow: none;
     }
     .card .icon { width: calc(252 * var(--s)); height: calc(252 * var(--s)); margin: 0 auto; max-width: none; }
     .card h2 { min-height: calc(104 * var(--s)); margin-top: calc(24 * var(--s)); display: flex; align-items: center; justify-content: center; font-size: calc(34 * var(--s)); line-height: 1.5; font-weight: 500; }
@@ -214,15 +214,14 @@ $vits = get_stylesheet_directory_uri();
   /* designer's exported background */
   @media (min-width: 861px) { main { padding-bottom: calc(280 * var(--s)); } }
   .bg-grid { display: none; }
-  .bg-gradient { top: calc(440 * var(--s)); height: calc(2634 * var(--s)); background: url("<?php echo esc_url( $vits ); ?>/assets/bg/offering.webp") center top / 100% 100% no-repeat; }
+  .bg-gradient { top: calc(440 * var(--s)); height: calc(2634 * var(--s)); background: url("<?php echo esc_url( $vits ); ?>/assets/bg/offering.webp") center top / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%); }
   @media (max-width: 860px) { .bg-gradient { top: 0; height: 100%; background: url("<?php echo esc_url( $vits ); ?>/assets/bg/offering-m.webp") center top / 100% 100% no-repeat; } }
 
-  /* phone: swipe through the offerings one card at a time */
+  /* phone: stack offerings so the grid shows through translucent cards */
   @media (max-width: 860px) {
     main { padding-bottom: 140px; }
-    .grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .grid::-webkit-scrollbar { display: none; }
-    .grid .card { flex: 0 0 88%; scroll-snap-align: center; scroll-snap-stop: always; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; overflow: visible; }
+    .grid .card { flex: none; width: 100%; box-shadow: none; }
     .grid .card.reveal { opacity: 1; transform: none; }
   }
 </style>

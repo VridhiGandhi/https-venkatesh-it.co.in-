@@ -176,6 +176,7 @@ $vits = get_stylesheet_directory_uri();
     .contact-inner { width: min(1542px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 100px 0 140px; }
     .contact-title { text-align: center; color: var(--blue); font-size: clamp(28px, 2.78vw, 48px); font-weight: 600; line-height: 1.3; margin-bottom: clamp(80px, 8.1vw, 140px); }
     .form-label, .presence h2 { display: block; text-align: center; color: #fff; font-size: clamp(22px, 2.08vw, 36px); font-weight: 600; }
+    .presence h2 { font-size: clamp(28px, 2.6vw, 44px); }
     .form-label { margin-bottom: 62px; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 47px; }
     .field, .message, .card { border: 1px solid rgba(255,255,255,.45); border-radius: 16px; background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
@@ -189,8 +190,10 @@ $vits = get_stylesheet_directory_uri();
     .field-error { display: none; margin: 8px 4px 0; font-size: 14px; color: #8d1d1d; }
     .field-error.show { display: block; }
     .form-actions { display: flex; justify-content: flex-end; margin-top: 40px; }
-    .submit { position: relative; background: #536589; color: #fff; border-radius: 999px; height: 51px; padding: 0 30px; font-size: 14.5px; font-weight: 600; text-transform: uppercase; transition: background .25s ease; }
-    .submit:hover, form.is-ready .submit { background: var(--navy); }
+    .submit { position: relative; background: #536589; color: #fff; border-radius: 999px; height: 51px; padding: 0 30px; font-size: 14.5px; font-weight: 600; text-transform: uppercase; transition: background .25s ease, opacity .25s ease; }
+    .submit:disabled { opacity: .45; cursor: not-allowed; }
+    form.is-ready .submit { background: var(--navy); opacity: 1; cursor: pointer; }
+    .submit:hover:not(:disabled), form.is-ready .submit:hover { background: var(--navy); }
     form.is-sending .submit { color: transparent; cursor: progress; pointer-events: none; }
     form.is-sending .submit::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: vits-spin .7s linear infinite; }
     @keyframes vits-spin { to { transform: rotate(360deg); } }
@@ -207,9 +210,10 @@ $vits = get_stylesheet_directory_uri();
     body.is-done .presence { margin-top: 220px; }
     .presence > p { max-width: 821px; margin: 16px auto 62px; text-align: center; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.35; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .card { padding: 40px; font-size: 16px; line-height: 1.35; }
+    .card { padding: 40px; font-size: 16px; line-height: 1.35; box-shadow: none; }
     .card h3 { font-size: 20px; font-weight: 500; margin-bottom: 16px; }
     .card p + p { margin-top: 1.35em; }
+    .card.regional p { line-height: 1.85; }
     .contact-bar { margin-top: 28px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; font-size: 16px; }
     .contact-bar .mail { text-decoration: underline; }
     .social { display: flex; gap: 16px; }
@@ -248,7 +252,11 @@ $vits = get_stylesheet_directory_uri();
 <style>
   /* Contact: designer's exported backgrounds */
   .bg-gradient, .bg-grid { display: none !important; }
-  .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/contact.webp") center top / 100% 100% no-repeat; }
+  .bg-wrap {
+    background: url("<?php echo esc_url( $vits ); ?>/assets/bg/contact.webp") center top / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
   body.is-done .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/thanks.webp") center top / 100% 100% no-repeat; }
   @media (max-width: 800px) {
     .bg-wrap { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/contact-m.webp") center top / 100% 100% no-repeat; }
@@ -311,7 +319,7 @@ $vits = get_stylesheet_directory_uri();
         </div>
         <textarea class="message" id="message" name="message" placeholder="Enter your message..." aria-label="Your message" required></textarea>
         <p class="field-error" id="formError" role="alert"></p>
-        <div class="form-actions"><button class="submit" type="submit">Submit</button></div>
+        <div class="form-actions"><button class="submit" type="submit" disabled>Submit</button></div>
       </form>
 
       <div class="done" id="done">
@@ -323,9 +331,9 @@ $vits = get_stylesheet_directory_uri();
         <h2>Our Presence</h2>
         <p>With a strong presence across multiple regions in India, Venkatesh IT Solutions continues to serve its customers through an established network, retail outlets and business operations across the country.</p>
         <div class="cards">
-          <div class="card"><h3>Registered office</h3><p>Sati Nivas, Flat 1A, 10 Chowringhee Lane.<br>Kolkata - 700016, West Bengal, India.</p></div>
-          <div class="card"><h3>Retail presence</h3><p>eMall: 6, Chittaranjan Avenue (Central Avenue),<br>Kolkata – 700072, West Bengal, India.</p><p>Suncity Mall: Barasat, West Bengal, India.</p></div>
-          <div class="card"><h3>Regional offices</h3><p>Our business presence extends across the following states and regions:<br>West Bengal | Odisha | Jharkhand | Maharashtra | Gujarat | Goa | Rajasthan | New Delhi |<br>North Eastern States</p></div>
+          <div class="card"><h3>Registered Office</h3><p>Sati Nivas, Flat 1A, 10 Chowringhee Lane.<br>Kolkata - 700016, West Bengal, India.</p></div>
+          <div class="card"><h3>Retail presence</h3><p>eMall: 6, Chittaranjan Avenue (Central Avenue),<br>Kolkata – 700072, West Bengal, India.</p></div>
+          <div class="card regional"><h3>Regional Offices</h3><p>Our business presence extends across the following states and regions:</p><p>West Bengal | Odisha | Jharkhand | Maharashtra | Gujarat | Goa | Rajasthan | New Delhi | North Eastern States</p></div>
         </div>
         <div class="card contact-bar">
           <a href="tel:+918100284967">+91 8100284967</a> <span class="sep" aria-hidden="true">|</span>
@@ -359,6 +367,7 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
       document.getElementById("formError").classList.remove("show");
       const ready = [...form.elements].filter((el) => el.required).every((el) => el.value.trim());
       form.classList.toggle("is-ready", ready);
+      submitBtn.disabled = !ready || sending;
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -390,7 +399,8 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
       form.classList.add("is-sending");
       const stopSending = () => {
         sending = false;
-        submitBtn.disabled = false;
+        const ready = [...form.elements].filter((el) => el.required).every((el) => el.value.trim());
+        submitBtn.disabled = !ready;
         form.classList.remove("is-sending");
       };
       const finish = () => {
