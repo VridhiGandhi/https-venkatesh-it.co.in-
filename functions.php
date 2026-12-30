@@ -43,6 +43,50 @@ function vits_register_enquiries() {
 }
 add_action( 'init', 'vits_register_enquiries' );
 
+// Per-enquiry mail log, kept inside WordPress so it can be read under Enquiries > open an enquiry > "Email log".
+function vits_enquiry_log( $post_id, $line ) {
+	$line = gmdate( 'Y-m-d H:i:s' ) . ' UTC  ' . $line;
+	if ( $post_id ) {
+		add_post_meta( $post_id, 'mail_log', $line );
+	}
+	error_log( 'VITS enquiry ' . $post_id . ': ' . $line );
+}
+
+function vits_enquiry_columns( $cols ) {
+	$cols['mail_status'] = 'Email status';
+	return $cols;
+}
+add_filter( 'manage_vits_enquiry_posts_columns', 'vits_enquiry_columns' );
+
+function vits_enquiry_column_value( $col, $post_id ) {
+	if ( 'mail_status' !== $col ) {
+		return;
+	}
+	$log = get_post_meta( $post_id, 'mail_log' );
+	if ( ! $log ) {
+		echo 'No log (sent before logging was added)';
+		return;
+	}
+	$text = implode( ' ', $log );
+	echo esc_html( false !== strpos( $text, 'FAILED' ) ? 'Problem - open to see log' : ( false !== strpos( $text, 'ACCEPTED' ) ? 'Accepted for sending' : 'Waiting' ) );
+}
+add_action( 'manage_vits_enquiry_posts_custom_column', 'vits_enquiry_column_value', 10, 2 );
+
+function vits_enquiry_metabox() {
+	add_meta_box(
+		'vits_mail_log',
+		'Email log',
+		function ( $post ) {
+			$log = get_post_meta( $post->ID, 'mail_log' );
+			echo '<p>"Accepted" means the server took the email for sending. Only the inbox shows whether it arrived.</p>';
+			echo '<pre style="white-space:pre-wrap">' . esc_html( $log ? implode( "\n", $log ) : 'No log for this enquiry.' ) . '</pre>';
+		},
+		'vits_enquiry',
+		'normal'
+	);
+}
+add_action( 'add_meta_boxes', 'vits_enquiry_metabox' );
+
 // SMTP login lives in wp-config.php on the server, never in this repository.
 function vits_smtp( $mailer ) {
 	if ( ! defined( 'VITS_SMTP_HOST' ) || ! defined( 'VITS_SMTP_USER' ) || ! defined( 'VITS_SMTP_PASS' ) ) {
@@ -62,7 +106,11 @@ function vits_smtp( $mailer ) {
 add_action( 'phpmailer_init', 'vits_smtp' );
 
 function vits_log_mail_error( $error ) {
+	global $vits_current_enquiry;
 	$data = $error->get_error_data();
+	if ( ! empty( $vits_current_enquiry ) ) {
+		vits_enquiry_log( $vits_current_enquiry, 'FAILED: ' . $error->get_error_message() );
+	}
 	error_log(
 		'VITS mail failed: ' . $error->get_error_message()
 		. ' | to=' . ( isset( $data['to'] ) ? implode( ',', (array) $data['to'] ) : '?' )
@@ -74,7 +122,10 @@ add_action( 'wp_mail_failed', 'vits_log_mail_error' );
 // Detailed log of every send, written to the PHP error log (GoDaddy > Site Logs > PHP Errors).
 // "sent" means the server accepted the email for delivery; only the recipient's inbox shows whether it arrived.
 function vits_log_mail_sent( $data ) {
-	global $vits_mailer_info;
+	global $vits_mailer_info, $vits_current_enquiry;
+	if ( ! empty( $vits_current_enquiry ) ) {
+		vits_enquiry_log( $vits_current_enquiry, 'mail sent: to=' . implode( ',', (array) ( $data['to'] ?? array() ) ) . ' | ' . ( $vits_mailer_info ?? 'mailer=unknown' ) );
+	}
 	error_log(
 		'VITS mail sent: to=' . implode( ',', (array) ( $data['to'] ?? array() ) )
 		. ' | subject=' . ( $data['subject'] ?? '' )
@@ -148,6 +199,7 @@ function vits_save_enquiry() {
 	update_post_meta( $post_id, 'city', $city );
 
 	$vits_t0 = microtime( true );
+	vits_enquiry_log( $post_id, 'enquiry saved | ip=' . ( $_SERVER['REMOTE_ADDR'] ?? '?' ) . ' | alert_to=' . ( defined( 'VITS_ENQUIRY_TO' ) ? VITS_ENQUIRY_TO : 'vridhigandhi29@gmail.com' ) );
 	error_log(
 		'VITS enquiry saved: id=' . $post_id . ' | name=' . $name . ' | email=' . $email . ' | phone=' . $phone
 		. ' | ip=' . ( $_SERVER['REMOTE_ADDR'] ?? '?' ) . ' | alert_to=' . ( defined( 'VITS_ENQUIRY_TO' ) ? VITS_ENQUIRY_TO : 'vridhigandhi29@gmail.com' )
@@ -167,18 +219,21 @@ function vits_save_enquiry() {
 			} elseif ( function_exists( 'litespeed_finish_request' ) ) {
 				litespeed_finish_request();
 			}
+			global $vits_current_enquiry;
+			$vits_current_enquiry = $post_id;
+			vits_enquiry_log( $post_id, 'sending emails now (page already answered)' );
 			vits_whatsapp_alert( "New enquiry from $name\n\n" . $body );
 			// Log each result so it shows in GoDaddy > Site Logs > PHP Errors.
 			// "accepted" means the server took the email for sending; only the inbox shows whether it arrived.
 			$staff_ok = wp_mail( $to, 'New enquiry from ' . $name, $body, $headers );
-			error_log( 'VITS enquiry ' . $post_id . ': alert ' . ( $staff_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $to );
+			vits_enquiry_log( $post_id, 'alert ' . ( $staff_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $to );
 			$visitor_ok = wp_mail(
 				$email,
 				'We received your message — Venkatesh IT Solutions',
 				"Hello $name,\n\nThank you for reaching out. Our team will review your request and get back to you.\n\nVenkatesh IT Solutions",
 				array( 'Content-Type: text/plain; charset=UTF-8' )
 			);
-			error_log( 'VITS enquiry ' . $post_id . ': confirmation ' . ( $visitor_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $email . ' | mail_time=' . round( microtime( true ) - $vits_t0, 2 ) . 's' );
+			vits_enquiry_log( $post_id, 'confirmation ' . ( $visitor_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $email . ' | mail_time=' . round( microtime( true ) - $vits_t0, 2 ) . 's' );
 		}
 	);
 
