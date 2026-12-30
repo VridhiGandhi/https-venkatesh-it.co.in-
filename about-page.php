@@ -104,15 +104,12 @@ $vits = get_stylesheet_directory_uri();
       background: var(--navy);
       color: #fff;
     }
-    nav.links a.contact-btn:hover {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
-    }
-    nav.links a.contact-btn:active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
+    nav.links a.contact-btn:hover,
+    nav.links a.contact-btn:active,
+    nav.links a.contact-btn:focus-visible {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: none;
     }
     .burger {
       display: none;
@@ -216,16 +213,8 @@ $vits = get_stylesheet_directory_uri();
 
     .industries {
       position: relative;
-      background-color: #050814;
-      background-image:
-        linear-gradient(rgba(102, 126, 229, .28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(102, 126, 229, .28) 1px, transparent 1px);
-      background-repeat: repeat, repeat;
-      background-position: 0 0, 0 0;
-      background-size: 78px 78px, 78px 78px;
-      padding: 28px 0 88px;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      background-color: #fff;
+      padding: 72px 0 96px;
     }
     .industries-board {
       width: min(100%, var(--max));
@@ -256,13 +245,10 @@ $vits = get_stylesheet_directory_uri();
       margin-top: 8px;
       font-size: 16px;
       line-height: 1.45;
-      color: #e9edf5;
+      color: #212146;
     }
     .industry-card {
-      background: rgba(233, 237, 245, 0.42);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      background: #E9EDF5;
       box-shadow: none;
       border-radius: 29px;
       aspect-ratio: 1;
@@ -299,53 +285,75 @@ $vits = get_stylesheet_directory_uri();
       position: relative;
       overflow: hidden;
       color: #fff;
-      padding: 96px 0 88px;
+      padding: 80px 0 88px;
       background:
         url("<?php echo esc_url( $vits ); ?>/assets/about-bg/how-we-work-web.png") center / cover no-repeat,
-        #050814;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        #0b1020;
     }
     .how-work h2 {
-      text-align: center;
+      text-align: left;
       font-size: clamp(32px, 3.4vw, 52px);
       font-weight: 600;
       color: #667EE5;
-      margin-bottom: 48px;
+      margin-bottom: 40px;
     }
     .phases {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      display: flex;
       gap: 16px;
+      min-height: 280px;
+      height: clamp(260px, 28vw, 340px);
     }
     .phase {
-      background: rgba(255,255,255,.12);
+      flex: 0 0 92px;
+      background: rgba(255,255,255,.1);
       border: 1px solid rgba(255,255,255,.22);
-      border-radius: 16px;
-      padding: 24px 20px;
+      border-radius: 18px;
+      padding: 28px 14px;
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       box-shadow: none;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: flex .45s cubic-bezier(.22,1,.36,1), padding .45s ease;
+    }
+    .phase.is-open {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 40px 48px;
+      cursor: default;
     }
     .phase span {
       display: block;
-      color: #667EE5;
-      font-size: 13px;
+      color: #9aacf5;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      text-transform: none;
+      margin-bottom: 0;
     }
+    .phase:not(.is-open) span {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+    .phase:not(.is-open) h3,
+    .phase:not(.is-open) p { display: none; }
     .phase h3 {
-      font-size: 18px;
+      font-size: clamp(22px, 2vw, 32px);
       font-weight: 600;
       line-height: 1.3;
-      margin-bottom: 10px;
+      margin: 12px 0 16px;
+      max-width: 420px;
     }
     .phase p {
-      font-size: 14px;
-      line-height: 1.4;
+      font-size: 15px;
+      line-height: 1.45;
       color: rgba(255,255,255,.86);
+      max-width: 460px;
     }
     .our-clients {
       position: relative;
@@ -353,21 +361,88 @@ $vits = get_stylesheet_directory_uri();
       padding: 88px 0 72px;
       background:
         url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-web.png") center / cover no-repeat,
-        linear-gradient(105deg, #fde7df, #e7eefb);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        linear-gradient(180deg, #fff 0%, #fde8df 45%, #e7eefb 100%);
     }
     .our-clients h2 {
-      text-align: center;
+      text-align: left;
+      width: min(100%, var(--max));
+      margin: 0 auto 40px;
+      padding: 0 var(--gutter);
       font-size: clamp(32px, 3.4vw, 52px);
       font-weight: 600;
       color: var(--navy);
+    }
+    .our-clients .partners-art { display: none; }
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: min(920px, calc(100% - 2 * var(--gutter)));
+      margin: 0 auto;
+    }
+    .client-card {
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 22px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .client-card img {
+      max-width: 78%;
+      max-height: 56px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .affiliations {
+      padding: 24px 0 100px;
+      background: linear-gradient(180deg, #e7eefb 0%, #fde8df 55%, #fff 100%);
+    }
+    .affiliations h2 {
+      text-align: center;
+      font-size: clamp(28px, 2.8vw, 44px);
+      font-weight: 600;
+      color: var(--blue);
       margin-bottom: 40px;
     }
-    .our-clients .partners-art {
-      width: 100%;
-      height: auto;
-      display: block;
+    .affil-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      width: min(1240px, calc(100% - 2 * var(--gutter)));
+      margin: 0 auto;
+    }
+    .affil-card {
+      background: #1b1d32;
+      border-radius: 24px;
+      padding: 36px 32px 40px;
+      color: #fff;
+      box-shadow: 0 12px 40px rgba(80, 100, 200, .22);
+    }
+    .affil-card h3 {
+      color: #8ea2f5;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+    .affil-card p,
+    .affil-card li {
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255,255,255,.86);
+    }
+    .affil-card ul { margin-top: 14px; padding-left: 18px; }
+    .affil-card li + li { margin-top: 8px; }
+    @media (min-width: 861px) {
+      .why, .finale { display: none; }
     }
     .finale {
       position: relative;
@@ -595,7 +670,6 @@ $vits = get_stylesheet_directory_uri();
       .card-media,
       .card-startups { grid-column: auto; grid-row: auto; }
       .why-circle { font-size: 15px; }
-      .phases { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 860px) {
       nav.links {
@@ -619,27 +693,81 @@ $vits = get_stylesheet_directory_uri();
         transform: none;
       }
       .burger { display: flex; }
-      .about-globe { width: 140%; top: 8%; }
-      .industries {
-        background-size: 56px 56px, 56px 56px;
+      body {
+        display: flex;
+        flex-direction: column;
       }
+      header.nav { order: 0; }
+      .about-hero { order: 1; }
+      .how-work { order: 2; }
+      .industries { order: 3; }
+      .our-clients { order: 4; }
+      .finale { order: 5; }
+      .cta-section { order: 6; }
+      .about-globe { width: 180%; max-width: none; left: -40%; top: -4%; }
+      .about-inner h1 { font-size: 28px; line-height: 1.25; }
+      .about-card { padding: 22px 18px; }
+      .about-card p { font-size: 15px; line-height: 1.4; }
+      .about-tag { font-size: 28px; }
+      .industries {
+        background-color: #fff;
+        padding: 36px 0 56px;
+      }
+      .industry-card { border-radius: 22px; }
       .how-work {
         background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/how-we-work-mobile.png");
-        padding: 64px 0;
+        padding: 48px 0 40px;
       }
-      .phases { grid-template-columns: 1fr; }
+      .how-work h2 { margin-bottom: 28px; text-align: center; }
+      .phases {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 0;
+        gap: 12px;
+      }
+      .phase,
+      .phase.is-open {
+        flex: none;
+        height: auto;
+        padding: 18px 20px;
+        justify-content: flex-start;
+      }
+      .phase:not(.is-open) span {
+        writing-mode: horizontal-tb;
+        transform: none;
+        margin: 0;
+      }
+      .phase:not(.is-open) h3,
+      .phase:not(.is-open) p { display: block; }
+      .phase h3 { font-size: 18px; margin: 8px 0 8px; }
+      .affiliations { display: none; }
       .our-clients {
         background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-mobile.png");
-        padding: 56px 0 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
+        padding: 48px 0 40px;
       }
-      .our-clients h2 { padding: 0 var(--gutter); }
-      .our-clients .partners-art {
-        width: 1728px;
-        max-width: none;
+      .our-clients h2 { text-align: center; margin-bottom: 28px; }
+      .client-grid {
+        grid-template-columns: 1fr 1fr;
+        width: calc(100% - 2 * var(--gutter));
       }
+      .finale { background: transparent; }
+      .why { padding: 36px 0 8px; }
+      .why-stage {
+        aspect-ratio: 1 / 1.05;
+        width: min(100%, 420px);
+      }
+      .why-circle,
+      .why-label { width: 46%; }
+      .why-circle.flexibility { left: 6%; top: 10%; }
+      .why-circle.knowledge { left: 48%; top: 4%; }
+      .why-circle.experience { left: 2%; top: 42%; }
+      .why-circle.quality { left: 50%; top: 46%; }
+      .why-label.flexibility { left: 6%; top: 10%; transform: none; }
+      .why-label.knowledge { left: 48%; top: 4%; transform: none; }
+      .why-label.experience { left: 2%; top: 42%; transform: none; }
+      .why-label.quality { left: 50%; top: 46%; transform: none; }
+      .why-label { font-size: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -694,6 +822,39 @@ $vits = get_stylesheet_directory_uri();
     </div>
   </section>
 
+  <section class="how-work" aria-labelledby="how-we-work">
+    <div class="wrap">
+      <h2 id="how-we-work">How We Work</h2>
+      <div class="phases">
+        <article class="phase is-open">
+          <span>Phase 1</span>
+          <h3>The Talent And Skill Of Integration</h3>
+          <p>Understanding business needs, site conditions and technical constraints before any design begins.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 2</span>
+          <h3>Design &amp; Bill of Quantities</h3>
+          <p>Detailed scoping, BOQ preparation &amp; solution architecture.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 3</span>
+          <h3>Procurement &amp; Supply</h3>
+          <p>Sourcing certified products from global technology partners for a reliable, future-ready stack.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 4</span>
+          <h3>Installation &amp; Integration</h3>
+          <p>On-site deployment, cabling, commissioning and systems integration by experienced engineers.</p>
+        </article>
+        <article class="phase">
+          <span>Phase 5</span>
+          <h3>Testing, Handover &amp; Support</h3>
+          <p>Quality checks, user training and ongoing maintenance so the system stays ready to perform.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="industries" aria-labelledby="industry-reach">
     <div class="industries-board">
       <div class="industries-copy">
@@ -739,39 +900,6 @@ $vits = get_stylesheet_directory_uri();
     </div>
   </section>
 
-  <section class="how-work" aria-labelledby="how-we-work">
-    <div class="wrap">
-      <h2 id="how-we-work">How We Work</h2>
-      <div class="phases">
-        <article class="phase">
-          <span>Phase 1</span>
-          <h3>Consultation &amp; Site Assessment</h3>
-          <p>Understanding business needs, site conditions and technical constraints before any design begins.</p>
-        </article>
-        <article class="phase">
-          <span>Phase 2</span>
-          <h3>Design &amp; Bill of Quantities</h3>
-          <p>Detailed scoping, BOQ preparation &amp; solution architecture.</p>
-        </article>
-        <article class="phase">
-          <span>Phase 3</span>
-          <h3>Procurement &amp; Supply</h3>
-          <p>Sourcing certified products from global technology partners for a reliable, future-ready stack.</p>
-        </article>
-        <article class="phase">
-          <span>Phase 4</span>
-          <h3>Installation &amp; Integration</h3>
-          <p>On-site deployment, cabling, commissioning and systems integration by experienced engineers.</p>
-        </article>
-        <article class="phase">
-          <span>Phase 5</span>
-          <h3>Testing, Handover &amp; Support</h3>
-          <p>Quality checks, user training and ongoing maintenance so the system stays ready to perform.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <div class="finale">
     <div class="why-blob" aria-hidden="true">
       <img src="<?php echo esc_url( $vits ); ?>/assets/element.svg" alt="">
@@ -791,10 +919,51 @@ $vits = get_stylesheet_directory_uri();
       <span class="why-label quality">Work Quality</span>
     </div>
   </section>
+  </div>
 
   <section class="our-clients" aria-labelledby="our-clients">
     <h2 id="our-clients">Our Clients</h2>
-    <img class="partners-art" src="<?php echo esc_url( $vits ); ?>/assets/partners.svg" width="1728" height="766" alt="Our partners: ASUS, Acer, HP, Wolfvision, Lenovo, Dell, Hewlett Packard Enterprise and Intel">
+    <div class="client-grid">
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/amd.png" alt="AMD"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/aten.png" alt="ATEN"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/lg.png" alt="LG"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/prama.png" alt="PRAMA"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/commscope.png" alt="CommScope"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/4thewall.png" alt="4TheWall"></article>
+    </div>
+  </section>
+
+  <section class="affiliations" aria-labelledby="affiliations">
+    <div class="wrap">
+      <h2 id="affiliations">Affiliations &amp; Other Credentials</h2>
+      <div class="affil-grid">
+        <article class="affil-card">
+          <h3>Industry<br>Affiliations</h3>
+          <p>A strong network of industry affiliations and partnerships that keep delivery standards current.</p>
+          <ul>
+            <li>AV &amp; IT systems integration practice</li>
+            <li>ISO 9001:2015 registered processes</li>
+            <li>Certified global technology partners</li>
+          </ul>
+        </article>
+        <article class="affil-card">
+          <h3>Retail<br>Presence</h3>
+          <p>Serving customers through established retail outlets and a pan-India operations network.</p>
+          <ul>
+            <li>eMall: 6, Chittaranjan Avenue, Kolkata</li>
+            <li>Regional coverage across East, West and North India</li>
+          </ul>
+        </article>
+        <article class="affil-card">
+          <h3>Banking &amp;<br>Financial Services</h3>
+          <p>Trusted by banks and financial institutions for mission-critical technology environments.</p>
+          <ul>
+            <li>Branch infrastructure, AV and security</li>
+            <li>Networking, data centre and ongoing support</li>
+          </ul>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="cta-section" id="contact">
@@ -863,6 +1032,14 @@ $vits = get_stylesheet_directory_uri();
       navLinks.classList.remove("open");
       burger.setAttribute("aria-expanded", "false");
     }));
+    const phases = document.querySelectorAll(".phase");
+    phases.forEach((phase) => {
+      phase.addEventListener("mouseenter", () => {
+        if (window.matchMedia("(max-width: 860px)").matches) return;
+        phases.forEach((el) => el.classList.remove("is-open"));
+        phase.classList.add("is-open");
+      });
+    });
   </script>
 </body>
 </html>

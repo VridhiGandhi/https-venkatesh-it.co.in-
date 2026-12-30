@@ -124,15 +124,12 @@ $vits = get_stylesheet_directory_uri();
       background: var(--navy);
       color: #fff;
     }
-    nav.links a.contact-btn:hover {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
-    }
-    nav.links a.contact-btn:active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
+    nav.links a.contact-btn:hover,
+    nav.links a.contact-btn:active,
+    nav.links a.contact-btn:focus-visible {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: none;
     }
     .burger {
       display: none;

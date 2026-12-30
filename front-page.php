@@ -108,15 +108,12 @@ $vits = get_stylesheet_directory_uri();
       background: var(--navy);
       color: #fff;
     }
-    nav.links a.contact-btn:hover {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
-    }
-    nav.links a.contact-btn:active {
-      background: #fff;
-      color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
+    nav.links a.contact-btn:hover,
+    nav.links a.contact-btn:active,
+    nav.links a.contact-btn:focus-visible {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: none;
     }
     .pill-solid {
       display: inline-flex;
@@ -152,8 +149,18 @@ $vits = get_stylesheet_directory_uri();
     .hero-art { width: 100%; max-width: 770px; height: auto; }
     .hero h1 { font-size: clamp(28px, 2.78vw, 48px); font-weight: 600; line-height: 1.25; margin-bottom: 28px; }
     .hero p { font-size: clamp(14px, .93vw, 16px); line-height: 1.35; margin-bottom: 20px; max-width: 625px; }
-    .btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 51px; padding: 0 30px; border-radius: 999px; border: 1px solid #E9EDF5; color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease; }
-    .btn-outline:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 51px; padding: 0 30px; border-radius: 999px; border: 1px solid #E9EDF5; color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; white-space: nowrap; gap: 10px; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .btn-outline::after { content: "\2192"; display: none; font-size: 16px; }
+    .btn-outline:hover,
+    .btn-outline:active,
+    .btn-outline:focus-visible {
+      background: #fff;
+      border-color: #fff;
+      color: var(--navy);
+    }
+    .btn-outline:hover::after,
+    .btn-outline:active::after,
+    .btn-outline:focus-visible::after { display: inline; }
     .hero .btn-outline { margin-top: 8px; }
 
     /* ---------- BANNER ---------- */
@@ -165,9 +172,7 @@ $vits = get_stylesheet_directory_uri();
     .banner-row:first-child { gap: 9px; }
     .banner-card h2 { font-size: clamp(36px, 4.63vw, 80px); font-weight: 600; white-space: nowrap; }
     .banner-tag { max-width: 268px; font-size: clamp(14px, 1.2vw, 20.7px); font-weight: 700; line-height: 1.2; }
-    .banner-card .btn-outline { flex: 1; gap: 10px; }
-    .banner-card .btn-outline::after { content: "\2192"; display: none; }
-    .banner-card .btn-outline:hover::after { display: inline; }
+    .banner-card .btn-outline { flex: 1; }
 
     /* ---------- OFFERINGS ---------- */
     .offerings {

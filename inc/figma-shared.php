@@ -30,9 +30,28 @@
   }
 
   /* ---------- Buttons: arrow on hover / click ---------- */
-  .pill-solid::after { content: "\2192"; display: none; margin-left: 10px; font-size: 16px; }
-  .pill-solid:hover::after, .pill-solid:active::after, .pill-solid:focus-visible::after { display: inline; }
-  .offer-head .pill-solid:hover, .offer-head .pill-solid:active { background: var(--navy); color: #fff; box-shadow: none; }
+  .pill-solid::after,
+  header.nav nav.links a.contact-btn::after {
+    content: "\2192";
+    display: none;
+    margin-left: 10px;
+    font-size: 16px;
+  }
+  .pill-solid:hover::after,
+  .pill-solid:active::after,
+  .pill-solid:focus-visible::after,
+  header.nav nav.links a.contact-btn:hover::after,
+  header.nav nav.links a.contact-btn:active::after,
+  header.nav nav.links a.contact-btn:focus-visible::after { display: inline; }
+  .offer-head .pill-solid:hover,
+  .offer-head .pill-solid:active,
+  header.nav nav.links a.contact-btn:hover,
+  header.nav nav.links a.contact-btn:active,
+  header.nav nav.links a.contact-btn:focus-visible {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: none;
+  }
 
   /* ---------- Footer: designer's exported backgrounds (same on every page) ---------- */
   .cta-section { --fs: calc(min(100vw, 1728px) / 1728); background: none; margin-top: calc(-240 * var(--fs)); }
