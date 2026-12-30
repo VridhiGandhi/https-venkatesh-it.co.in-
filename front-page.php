@@ -271,36 +271,13 @@ $vits = get_stylesheet_directory_uri();
     .partners {
       background: #fff;
       overflow: hidden;
-      padding: 72px 0 48px;
+      line-height: 0;
     }
-    .partner-marquee {
-      display: flex;
-      width: max-content;
-      animation: partner-scroll 42s linear infinite;
-    }
-    .partner-row {
-      display: flex;
-      align-items: center;
-      gap: 56px;
-      padding: 0 28px;
-    }
-    .partner-logo {
-      height: 48px;
-      width: auto;
-      max-width: 200px;
-      object-fit: contain;
-      filter: grayscale(0);
-    }
-    .partner-strip {
-      height: 56px;
+    .partners img {
+      width: 100%;
+      height: auto;
       max-width: none;
-    }
-    @keyframes partner-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .partner-marquee { animation: none; }
+      display: block;
     }
 
     /* ---------- CTA / FOOTER ---------- */
@@ -453,7 +430,7 @@ $vits = get_stylesheet_directory_uri();
     .offer-card { flex-basis: calc((100% - 3 * var(--offer-gap)) / 4.27); width: calc((100% - 3 * var(--offer-gap)) / 4.27); }
     .offer-nav { margin-top: calc(74 * min(100vw, 1728px) / 1728); }
     .offerings { padding-bottom: calc(200 * min(100vw, 1728px) / 1728); }
-    .partners { padding-top: calc(80 * min(100vw, 1728px) / 1728); background: #fff; }
+    .partners { padding-top: 0; background: #fff; }
   }
   .m-br { display: none; }
   /* Home: phone */
@@ -474,9 +451,18 @@ $vits = get_stylesheet_directory_uri();
     .offer-track-wrap { order: 2; }
     .offer-head .pill-solid { order: 3; align-self: center; margin-top: 34px; }
     .offer-nav { margin-top: 24px; }
-    .partners { overflow: hidden; padding: 56px 0 40px; }
-    .partner-logo { height: 40px; }
-    .partner-strip { height: 44px; }
+    .partners {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 0;
+      scrollbar-width: thin;
+    }
+    .partners img {
+      width: 1728px;
+      max-width: none;
+      height: auto;
+    }
   }
 </style>
 <?php include __DIR__ . '/inc/figma-shared.php'; ?>
@@ -574,7 +560,7 @@ $vits = get_stylesheet_directory_uri();
   </section>
 
   <section class="partners" id="about" aria-label="Our partners">
-    <?php include __DIR__ . '/inc/partner-track.php'; ?>
+    <img src="<?php echo esc_url( $vits ); ?>/assets/partners.svg" width="1728" height="766" alt="Our partners: ASUS, Acer, HP, Wolfvision, Lenovo, Dell, Hewlett Packard Enterprise and Intel">
   </section>
 
   <section class="cta-section" id="contact">

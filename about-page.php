@@ -364,33 +364,10 @@ $vits = get_stylesheet_directory_uri();
       color: var(--navy);
       margin-bottom: 40px;
     }
-    .our-clients .partner-marquee {
-      display: flex;
-      width: max-content;
-      animation: partner-scroll 42s linear infinite;
-    }
-    .our-clients .partner-row {
-      display: flex;
-      align-items: center;
-      gap: 56px;
-      padding: 0 28px;
-    }
-    .our-clients .partner-logo {
-      height: 48px;
-      width: auto;
-      max-width: 200px;
-      object-fit: contain;
-    }
-    .our-clients .partner-strip {
-      height: 56px;
-      max-width: none;
-    }
-    @keyframes partner-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .our-clients .partner-marquee { animation: none; }
+    .our-clients .partners-art {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .finale {
       position: relative;
@@ -653,7 +630,15 @@ $vits = get_stylesheet_directory_uri();
       .phases { grid-template-columns: 1fr; }
       .our-clients {
         background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-mobile.png");
-        padding: 56px 0;
+        padding: 56px 0 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+      }
+      .our-clients h2 { padding: 0 var(--gutter); }
+      .our-clients .partners-art {
+        width: 1728px;
+        max-width: none;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -809,7 +794,7 @@ $vits = get_stylesheet_directory_uri();
 
   <section class="our-clients" aria-labelledby="our-clients">
     <h2 id="our-clients">Our Clients</h2>
-    <?php include __DIR__ . '/inc/partner-track.php'; ?>
+    <img class="partners-art" src="<?php echo esc_url( $vits ); ?>/assets/partners.svg" width="1728" height="766" alt="Our partners: ASUS, Acer, HP, Wolfvision, Lenovo, Dell, Hewlett Packard Enterprise and Intel">
   </section>
 
   <section class="cta-section" id="contact">
