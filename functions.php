@@ -62,9 +62,55 @@ function vits_smtp( $mailer ) {
 add_action( 'phpmailer_init', 'vits_smtp' );
 
 function vits_log_mail_error( $error ) {
-	error_log( 'VITS mail failed: ' . $error->get_error_message() );
+	$data = $error->get_error_data();
+	error_log(
+		'VITS mail failed: ' . $error->get_error_message()
+		. ' | to=' . ( isset( $data['to'] ) ? implode( ',', (array) $data['to'] ) : '?' )
+		. ' | subject=' . ( $data['subject'] ?? '?' )
+	);
 }
 add_action( 'wp_mail_failed', 'vits_log_mail_error' );
+
+// Detailed log of every send, written to the PHP error log (GoDaddy > Site Logs > PHP Errors).
+// "sent" means the server accepted the email for delivery; only the recipient's inbox shows whether it arrived.
+function vits_log_mail_sent( $data ) {
+	global $vits_mailer_info;
+	error_log(
+		'VITS mail sent: to=' . implode( ',', (array) ( $data['to'] ?? array() ) )
+		. ' | subject=' . ( $data['subject'] ?? '' )
+		. ' | ' . ( $vits_mailer_info ?? 'mailer=unknown' )
+	);
+}
+add_action( 'wp_mail_succeeded', 'vits_log_mail_sent' );
+
+function vits_note_mailer( $phpmailer ) {
+	global $vits_mailer_info;
+	$vits_mailer_info = 'mailer=' . $phpmailer->Mailer . ' | from=' . $phpmailer->From . ' | host=' . ( $phpmailer->Host ?: 'local' ) . ' | port=' . $phpmailer->Port;
+}
+add_action( 'phpmailer_init', 'vits_note_mailer', 99 );
+
+// WhatsApp alert through CallMeBot. The phone number and key live in wp-config.php, never in this repository:
+//   define( 'VITS_WA_PHONE', '919XXXXXXXXX' );  // country code + number, digits only
+//   define( 'VITS_WA_KEY', 'your-callmebot-key' );
+function vits_whatsapp_alert( $text ) {
+	if ( ! defined( 'VITS_WA_PHONE' ) || ! defined( 'VITS_WA_KEY' ) ) {
+		return;
+	}
+	$res = wp_remote_get(
+		add_query_arg(
+			array(
+				'phone'  => VITS_WA_PHONE,
+				'text'   => mb_substr( $text, 0, 1000 ),
+				'apikey' => VITS_WA_KEY,
+			),
+			'https://api.callmebot.com/whatsapp.php'
+		),
+		array( 'timeout' => 15 )
+	);
+	if ( is_wp_error( $res ) ) {
+		error_log( 'VITS WhatsApp alert failed: ' . $res->get_error_message() );
+	}
+}
 
 function vits_save_enquiry() {
 	check_ajax_referer( 'vits_enquiry', 'nonce' );
@@ -101,6 +147,11 @@ function vits_save_enquiry() {
 	update_post_meta( $post_id, 'company', $company );
 	update_post_meta( $post_id, 'city', $city );
 
+	$vits_t0 = microtime( true );
+	error_log(
+		'VITS enquiry saved: id=' . $post_id . ' | name=' . $name . ' | email=' . $email . ' | phone=' . $phone
+		. ' | ip=' . ( $_SERVER['REMOTE_ADDR'] ?? '?' ) . ' | alert_to=' . ( defined( 'VITS_ENQUIRY_TO' ) ? VITS_ENQUIRY_TO : 'vridhigandhi29@gmail.com' )
+	);
 	$body  = "Name: $name\nPhone: $phone\nEmail: $email\nJob title: $job\nCompany: $company\nCity: $city\n\n$message";
 	$headers = array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $email );
 
@@ -110,19 +161,24 @@ function vits_save_enquiry() {
 	// Sending mail is slow, so answer the visitor first and send afterwards.
 	// The enquiry is already saved above; failures are logged by vits_log_mail_error().
 	register_shutdown_function(
-		function () use ( $to, $name, $email, $body, $headers ) {
+		function () use ( $to, $name, $email, $body, $headers, $post_id, $vits_t0 ) {
 			if ( function_exists( 'fastcgi_finish_request' ) ) {
 				fastcgi_finish_request();
 			} elseif ( function_exists( 'litespeed_finish_request' ) ) {
 				litespeed_finish_request();
 			}
-			wp_mail( $to, 'New enquiry from ' . $name, $body, $headers );
-			wp_mail(
+			vits_whatsapp_alert( "New enquiry from $name\n\n" . $body );
+			// Log each result so it shows in GoDaddy > Site Logs > PHP Errors.
+			// "accepted" means the server took the email for sending; only the inbox shows whether it arrived.
+			$staff_ok = wp_mail( $to, 'New enquiry from ' . $name, $body, $headers );
+			error_log( 'VITS enquiry ' . $post_id . ': alert ' . ( $staff_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $to );
+			$visitor_ok = wp_mail(
 				$email,
 				'We received your message — Venkatesh IT Solutions',
 				"Hello $name,\n\nThank you for reaching out. Our team will review your request and get back to you.\n\nVenkatesh IT Solutions",
 				array( 'Content-Type: text/plain; charset=UTF-8' )
 			);
+			error_log( 'VITS enquiry ' . $post_id . ': confirmation ' . ( $visitor_ok ? 'ACCEPTED' : 'FAILED' ) . ' for ' . $email . ' | mail_time=' . round( microtime( true ) - $vits_t0, 2 ) . 's' );
 		}
 	);
 
