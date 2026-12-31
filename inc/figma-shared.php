@@ -53,17 +53,56 @@
     box-shadow: none;
   }
 
-  /* ---------- Footer: designer's exported backgrounds (same on every page) ---------- */
-  .cta-section { --fs: calc(min(100vw, 1728px) / 1728); background: none; margin-top: calc(-240 * var(--fs)); }
-  .cta-blob, .cta-grid { display: none; }
-  .cta-heading {
-    margin: 0; padding: 0 var(--gutter) calc(34 * var(--fs)); min-height: calc(650 * var(--fs));
-    display: flex; align-items: flex-end; justify-content: center;
-    background: url("<?php echo esc_url( $vits ); ?>/assets/bg/footer-top.webp") center bottom / 100% 100% no-repeat;
+  /* ---------- Footer: Figma wash + frosted content (same on Home / About / Services) ---------- */
+  .cta-section {
+    --fs: calc(min(100vw, 1728px) / 1728);
+    margin-top: calc(-48 * var(--fs));
+    background:
+      linear-gradient(180deg, #ffffff 0%, #ffffff 8%, rgba(255,255,255,.5) 18%, rgba(255,255,255,0) 34%),
+      radial-gradient(ellipse 90% 65% at 0% 46%, #e6a894 0%, transparent 56%),
+      radial-gradient(ellipse 85% 70% at 100% 58%, #e88862 0%, transparent 54%),
+      linear-gradient(180deg, #c9adc0 0%, #6a80b0 38%, #9ea8c4 62%, #e3b29c 100%);
   }
-  .footer-card { margin-top: 0; background: url("<?php echo esc_url( $vits ); ?>/assets/bg/footer-bottom.webp") center / 100% 100% no-repeat; }
-  .footer-inner { background: none; }
-  @media (max-width: 860px) { .cta-section { margin-top: -100px; } .cta-heading { min-height: 300px; padding-bottom: 28px; } }
+  .cta-blob { display: none; }
+  .cta-grid {
+    display: block;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: 48%;
+    transform: none;
+    opacity: .16;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 100%);
+  }
+  .cta-heading {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-height: 0;
+    padding: calc(150 * var(--fs)) var(--gutter) calc(40 * var(--fs));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: none;
+    color: rgba(255, 255, 255, .9);
+  }
+  .footer-card {
+    margin-top: 0;
+    background: rgba(255, 255, 255, .3);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .footer-inner {
+    background: rgba(255, 255, 255, .22);
+  }
+  @media (max-width: 860px) {
+    .cta-section { margin-top: -24px; }
+    .cta-heading { min-height: 0; padding: 88px var(--gutter) 28px; }
+  }
 
   /* ---------- Home: Why Choose Us background ---------- */
   .why { background: url("<?php echo esc_url( $vits ); ?>/assets/bg/why.webp") center / cover no-repeat, #1e1f24; }

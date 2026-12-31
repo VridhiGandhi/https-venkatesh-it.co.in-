@@ -127,37 +127,42 @@ $vits = get_stylesheet_directory_uri();
     .about-hero {
       position: relative;
       overflow: hidden;
-      background:
-        linear-gradient(105deg, #fde7df 0%, #f8e3ea 28%, #f4f7fd 52%, #e7eefb 70%, #fbe6df 100%);
+      min-height: min(92vh, 920px);
+      background: linear-gradient(105deg, #f7cbb8 0%, #f3d4dc 28%, #e8eefb 52%, #cdd9f6 72%, #f3c8b6 100%);
     }
     .about-wash { display: none; }
     .about-globe {
-      position: relative;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 6%;
       z-index: 0;
       display: block;
-      width: min(1728px, 100%);
-      height: auto;
-      margin: 0 auto;
-      mix-blend-mode: normal;
-      filter: none;
-      opacity: 1;
-      filter: none;
+      width: 100%;
+      height: 94%;
+      max-width: none;
+      margin: 0;
+      object-fit: cover;
+      object-position: center 38%;
       pointer-events: none;
-      -webkit-mask-image: none;
-      mask-image: none;
+      filter: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
     }
     .about-inner {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      inset: 0;
       width: min(100%, var(--max));
       margin: 0 auto;
-      padding: 48px 0 0;
+      padding: 48px 0 80px;
+      min-height: min(92vh, 920px);
     }
     .about-inner h1 {
       margin: 0;
-      text-align: center;
-      font-size: clamp(34px, 3.15vw, 52px);
+      padding: 0 var(--gutter);
+      text-align: left;
+      max-width: 18em;
+      font-size: clamp(32px, 2.9vw, 48px);
       font-weight: 600;
       line-height: 1.22;
       letter-spacing: -0.02em;
@@ -166,7 +171,7 @@ $vits = get_stylesheet_directory_uri();
     .about-bottom {
       position: absolute;
       left: 50%;
-      top: 56%;
+      top: 58%;
       bottom: auto;
       width: min(1728px, 100%);
       height: auto;
@@ -358,45 +363,44 @@ $vits = get_stylesheet_directory_uri();
     .our-clients {
       position: relative;
       overflow: hidden;
-      padding: 88px 0 72px;
+      padding: 72px 0 88px;
       background:
-        url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-web.png") center / cover no-repeat,
-        linear-gradient(180deg, #fff 0%, #fde8df 45%, #e7eefb 100%);
+        radial-gradient(ellipse 70% 90% at 0% 40%, #f6c9b8 0%, transparent 58%),
+        radial-gradient(ellipse 55% 80% at 100% 70%, #f4a078 0%, transparent 52%),
+        linear-gradient(180deg, #f8e6de 0%, #e4ecf8 48%, #f3d2c4 100%);
     }
     .our-clients h2 {
       text-align: left;
       width: min(100%, var(--max));
-      margin: 0 auto 40px;
+      margin: 0 auto 28px;
       padding: 0 var(--gutter);
       font-size: clamp(32px, 3.4vw, 52px);
       font-weight: 600;
-      color: var(--navy);
+      color: #667EEA;
     }
     .our-clients .partners-art { display: none; }
     .client-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      width: min(920px, calc(100% - 2 * var(--gutter)));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+      width: min(1546px, calc(100% - 2 * var(--gutter)));
       margin: 0 auto;
     }
     .client-card {
-      background: rgba(255,255,255,.7);
-      border: 1px solid rgba(255,255,255,.85);
-      border-radius: 22px;
-      min-height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px 18px;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
+      background: none;
+      border: 0;
+      border-radius: 0;
+      min-height: 0;
+      display: block;
+      padding: 0;
+      box-shadow: none;
     }
     .client-card img {
-      max-width: 78%;
-      max-height: 56px;
-      width: auto;
+      display: block;
+      width: 100%;
       height: auto;
+      max-width: none;
+      max-height: none;
       object-fit: contain;
     }
     .affiliations {
@@ -623,39 +627,7 @@ $vits = get_stylesheet_directory_uri();
 
     @media (max-width: 1100px) {
       .why-blob { width: 140%; height: 900px; top: -40px; }
-      .about-hero { min-height: 0; }
-      .about-globe { position: absolute; top: 0; width: 100%; height: auto; }
-      .about-wash { width: 160%; height: 78%; top: 0; }
-      .about-inner { position: relative; inset: auto; padding: 48px var(--gutter) 48px; }
-      .about-inner h1 { text-align: left; }
-      .about-bottom {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 100%;
-        height: auto;
-        margin-top: 48px;
-        display: flex;
-        flex-direction: column;
-        gap: 28px;
-      }
-      .about-card {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: 100%;
-        height: auto;
-        padding: 32px 24px;
-      }
-      .about-card p { width: auto; font-size: 18px; line-height: 1.35; }
-      .about-tag {
-        position: relative;
-        left: auto;
-        top: auto;
-        width: auto;
-        text-align: left;
-        font-size: 36px;
-      }
+      .client-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .industries-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .industries-copy { grid-column: 1 / -1; grid-row: auto; width: auto; max-width: 470px; margin-bottom: 8px; }
       .industries-copy h2 { font-size: 42px; line-height: 1.15; white-space: normal; }
@@ -704,11 +676,40 @@ $vits = get_stylesheet_directory_uri();
       .our-clients { order: 4; }
       .finale { order: 5; }
       .cta-section { order: 6; }
-      .about-globe { width: 180%; max-width: none; left: -40%; top: -4%; }
-      .about-inner h1 { font-size: 28px; line-height: 1.25; }
-      .about-card { padding: 22px 18px; }
-      .about-card p { font-size: 15px; line-height: 1.4; }
-      .about-tag { font-size: 28px; }
+      .about-hero,
+      .about-inner { min-height: 0; }
+      .about-globe { object-position: center top; }
+      .about-inner { padding: 36px var(--gutter) 48px; }
+      .about-inner h1 { font-size: 28px; line-height: 1.25; max-width: none; }
+      .about-bottom {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        margin-top: 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        transform: none;
+      }
+      .about-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        height: auto;
+        padding: 22px 18px;
+      }
+      .about-card p { width: auto; font-size: 15px; line-height: 1.4; }
+      .about-tag {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: auto;
+        text-align: left;
+        font-size: 28px;
+      }
       .industries {
         background-color: #fff;
         padding: 36px 0 56px;
@@ -743,12 +744,13 @@ $vits = get_stylesheet_directory_uri();
       .phase h3 { font-size: 18px; margin: 8px 0 8px; }
       .affiliations { display: none; }
       .our-clients {
-        background-image: url("<?php echo esc_url( $vits ); ?>/assets/about-bg/clients-mobile.png");
+        background-image: none;
         padding: 48px 0 40px;
       }
-      .our-clients h2 { text-align: center; margin-bottom: 28px; }
+      .our-clients h2 { text-align: left; margin-bottom: 20px; }
       .client-grid {
         grid-template-columns: 1fr 1fr;
+        gap: 12px;
         width: calc(100% - 2 * var(--gutter));
       }
       .finale { background: transparent; }
@@ -805,10 +807,7 @@ $vits = get_stylesheet_directory_uri();
 
   <section class="about-hero">
     <div class="about-wash" aria-hidden="true"></div>
-    <picture>
-      <source media="(max-width: 860px)" srcset="<?php echo esc_url( $vits ); ?>/assets/about-bg/landing-mobile.png">
-      <img class="about-globe" src="<?php echo esc_url( $vits ); ?>/assets/about-bg/landing-web.png" alt="">
-    </picture>
+    <img class="about-globe" src="<?php echo esc_url( $vits ); ?>/assets/about-bg/globe-hero.png" alt="">
     <div class="about-inner">
       <h1>Three Decades Of Expertise.<br>Technology Built Around Your Business.</h1>
       <div class="about-bottom">
@@ -924,12 +923,18 @@ $vits = get_stylesheet_directory_uri();
   <section class="our-clients" aria-labelledby="our-clients">
     <h2 id="our-clients">Our Clients</h2>
     <div class="client-grid">
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/amd.png" alt="AMD"></article>
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/aten.png" alt="ATEN"></article>
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/lg.png" alt="LG"></article>
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/prama.png" alt="PRAMA"></article>
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/commscope.png" alt="CommScope"></article>
-      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/partners/4thewall.png" alt="4TheWall"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/army.png" alt="Indian Army"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/ntpc.png" alt="NTPC"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/wagh-bakri.png" alt="Wagh Bakri Tea"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/aiims.png" alt="AIIMS"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/pw.png" alt="PW"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/aakash.png" alt="Aakash"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/navy.png" alt="Indian Navy"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/railways.png" alt="Indian Railways"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/odisha-ssc.png" alt="Odisha SSC"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/police.png" alt="Police"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/jay-shree-tea.png" alt="Jay Shree Tea"></article>
+      <article class="client-card"><img src="<?php echo esc_url( $vits ); ?>/assets/clients/titagarh.png" alt="Titagarh Rail Systems"></article>
     </div>
   </section>
 

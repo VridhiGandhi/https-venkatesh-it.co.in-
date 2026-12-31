@@ -169,9 +169,18 @@ $vits = get_stylesheet_directory_uri();
     .banner-globe { position: absolute; left: 50%; top: -9%; width: 53%; max-width: none; opacity: .28; filter: blur(3px); pointer-events: none; }
     .banner-cluster { position: relative; display: flex; flex-direction: column; gap: 15px; }
     .banner-row { display: flex; align-items: center; gap: clamp(12px, 3vw, 40px); }
-    .banner-row:first-child { gap: 9px; }
-    .banner-card h2 { font-size: clamp(36px, 4.63vw, 80px); font-weight: 600; white-space: nowrap; }
-    .banner-tag { max-width: 268px; font-size: clamp(14px, 1.2vw, 20.7px); font-weight: 700; line-height: 1.2; }
+    .banner-cluster > .banner-row:first-child {
+      align-items: flex-start;
+      gap: clamp(24px, 3vw, 48px);
+    }
+    .banner-card h2 { font-size: clamp(36px, 4.63vw, 80px); font-weight: 600; line-height: 1; white-space: nowrap; }
+    .banner-tag {
+      max-width: 268px;
+      margin-top: 0.12em;
+      font-size: clamp(14px, 1.2vw, 20.7px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
     .banner-card .btn-outline { flex: 1; }
 
     /* ---------- OFFERINGS ---------- */
@@ -198,7 +207,7 @@ $vits = get_stylesheet_directory_uri();
     }
     .offer-track-wrap {
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
     .offer-track {
       --offer-gap: 24px;
@@ -216,7 +225,8 @@ $vits = get_stylesheet_directory_uri();
       aspect-ratio: 320 / 238;
       height: auto;
       background: var(--card);
-      overflow: hidden;
+      overflow: visible;
+      isolation: isolate;
     }
     .offer-card img {
       width: 100%;
@@ -224,6 +234,9 @@ $vits = get_stylesheet_directory_uri();
       object-fit: contain;
       object-position: center;
       display: block;
+      border-radius: 16px;
+      position: relative;
+      z-index: 1;
     }
     .offer-nav {
       display: flex;
@@ -369,6 +382,7 @@ $vits = get_stylesheet_directory_uri();
     }
     @media (max-width: 700px) {
       .banner-row, .banner-row:first-child { gap: 14px; justify-content: space-between; }
+      .banner-cluster > .banner-row:first-child { align-items: flex-start; }
       .banner-card h2 { white-space: normal; font-size: 34px; max-width: 200px; }
       .banner-row:last-child h2 { text-align: right; }
       .banner-tag { max-width: 150px; font-size: 14px; }
@@ -420,10 +434,22 @@ $vits = get_stylesheet_directory_uri();
     .banner-card.grow.in > .banner-globe { opacity: .28; }
 
     /* offering cards turn dark with a glow on hover */
-    .offer-track { padding: 24px; margin: -24px; scroll-padding: 24px; }
-    .offer-card { position: relative; transition: box-shadow .4s ease; }
-    .offer-card img + img { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
-    .offer-card:hover { box-shadow: -6px -6px 24px rgba(33,33,110,.45), 6px 8px 24px rgba(255,120,80,.55); }
+    .offer-track { padding: 48px 28px; margin: -48px -28px; scroll-padding: 48px 28px; }
+    .offer-card { position: relative; }
+    .offer-card img + img { position: absolute; inset: 0; z-index: 2; opacity: 0; transition: opacity .4s ease; border-radius: 16px; }
+    .offer-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 20px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(135deg, rgba(110, 99, 217, .7), rgba(246, 88, 26, .7));
+      filter: blur(22px);
+      transition: opacity .4s ease;
+    }
+    .offer-card:hover::after { opacity: 1; }
     .offer-card:hover img + img { opacity: 1; }
   </style>
 <style>
@@ -510,7 +536,7 @@ $vits = get_stylesheet_directory_uri();
         <div class="banner-cluster">
           <div class="banner-row">
             <h2>Designed<br class="m-br"> to perform</h2>
-            <p class="banner-tag">Technology that works behind your business.</p>
+            <p class="banner-tag">Technology that works<br>behind your business.</p>
           </div>
           <div class="banner-row">
             <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn-outline">Explore Our Solutions</a>

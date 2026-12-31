@@ -165,10 +165,32 @@ $vits = get_stylesheet_directory_uri();
         transform: none;
       }
       .burger { display: flex; }
+      nav.links span.contact-btn {
+        margin-top: 18px;
+        font-size: 14px;
+        padding: 0 30px;
+        background: var(--navy);
+      }
     }
 
     /* ---------- Content ---------- */
     nav.links a.contact-btn { background: #536589; }
+    nav.links span.contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      height: 51px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background: #536589;
+      color: #fff;
+      pointer-events: none;
+      cursor: default;
+    }
     .contact-hero { position: relative; z-index: 1; }
     .contact-inner { width: min(1542px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 100px 0 140px; }
     .contact-title { text-align: center; color: var(--blue); font-size: clamp(28px, 2.78vw, 48px); font-weight: 600; line-height: 1.3; margin-bottom: clamp(80px, 8.1vw, 140px); }
@@ -187,10 +209,48 @@ $vits = get_stylesheet_directory_uri();
     .field-error { display: none; margin: 8px 4px 0; font-size: 14px; color: #8d1d1d; }
     .field-error.show { display: block; }
     .form-actions { display: flex; justify-content: flex-end; margin-top: 40px; }
-    .submit { position: relative; background: #536589; color: #fff; border-radius: 999px; height: 51px; padding: 0 30px; font-size: 14.5px; font-weight: 600; text-transform: uppercase; transition: background .25s ease, opacity .25s ease; }
-    .submit:disabled { opacity: .45; cursor: not-allowed; }
-    form.is-ready .submit { background: var(--navy); opacity: 1; cursor: pointer; }
-    .submit:hover:not(:disabled), form.is-ready .submit:hover { background: var(--navy); }
+    .submit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #536589;
+      color: #fff;
+      border-radius: 999px;
+      height: 51px;
+      padding: 0 30px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: background .25s ease, opacity .25s ease;
+    }
+    .submit::after {
+      content: "\2192";
+      display: none;
+      margin-left: 10px;
+      font-size: 16px;
+    }
+    .submit:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    form.is-ready .submit:not(:disabled) {
+      background: var(--navy);
+      opacity: 1;
+      cursor: pointer;
+    }
+    form.is-ready .submit:not(:disabled):hover,
+    form.is-ready .submit:not(:disabled):active,
+    form.is-ready .submit:not(:disabled):focus-visible {
+      background: var(--navy);
+      color: #fff;
+    }
+    form.is-ready .submit:not(:disabled):hover::after,
+    form.is-ready .submit:not(:disabled):active::after,
+    form.is-ready .submit:not(:disabled):focus-visible::after {
+      display: inline;
+    }
     form.is-sending .submit { color: transparent; cursor: progress; pointer-events: none; }
     form.is-sending .submit::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: vits-spin .7s linear infinite; }
     @keyframes vits-spin { to { transform: rotate(360deg); } }
@@ -292,7 +352,7 @@ $vits = get_stylesheet_directory_uri();
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
         <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
         <a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Our Offering</a>
-        <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="contact-btn">Contact Us</a>
+        <span class="contact-btn is-current" aria-current="page">Contact Us</span>
       </nav>
       <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -359,13 +419,17 @@ window.VITS_AJAX_NONCE = <?php echo wp_json_encode( wp_create_nonce( 'vits_enqui
     const form = document.getElementById("contactForm");
     const submitBtn = form.querySelector(".submit");
     let sending = false;
-    form.addEventListener("input", (event) => {
-      (event.target.closest(".field") || event.target).classList.remove("invalid");
+    const syncSubmit = (event) => {
+      if (event && event.target) {
+        (event.target.closest(".field") || event.target).classList.remove("invalid");
+      }
       document.getElementById("formError").classList.remove("show");
       const ready = [...form.elements].filter((el) => el.required).every((el) => el.value.trim());
       form.classList.toggle("is-ready", ready);
       submitBtn.disabled = !ready || sending;
-    });
+    };
+    form.addEventListener("input", syncSubmit);
+    form.addEventListener("change", syncSubmit);
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       if (sending) return;
