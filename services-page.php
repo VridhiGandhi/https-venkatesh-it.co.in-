@@ -215,6 +215,14 @@ $vits = get_stylesheet_directory_uri();
   }
   @media (min-width: 861px) { main { padding-bottom: calc(280 * var(--s)); } }
   .bg-grid { display: block; }
+  /* Fade the page background to white just above the footer so there is no hard edge */
+  main::after {
+    content: ""; position: absolute; left: 50%; width: 100vw; margin-left: -50vw;
+    bottom: calc(48 * var(--s)); height: calc(240 * var(--s)); z-index: -1;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.75) 55%, #fff 100%);
+    pointer-events: none;
+  }
+  @media (max-width: 860px) { main::after { bottom: 24px; height: 120px; } }
   .bg-gradient {
     top: calc(360 * var(--s));
     height: calc(2700 * var(--s));
